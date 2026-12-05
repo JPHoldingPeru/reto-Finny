@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b55">
 <title>Reto Finny | NexFin Academy</title>
-
 <style>
 :root{
  --navy:#102b55;--blue:#2477d4;--sky:#eaf5ff;
@@ -162,7 +161,6 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
 }
 </style>
 </head>
-
 <body>
 <div class="app">
 <header class="topbar">
@@ -172,7 +170,6 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
  </div>
  <div class="top-tag">🎯 RETO FINNY</div>
 </header>
-
 <main>
 <section id="home" class="screen active">
  <div class="hero">
@@ -184,7 +181,6 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
   </div>
   <div class="hero-art"><div class="orbit"><div class="orbit-inner">🚀</div></div></div>
  </div>
-
  <h2 class="section-title" id="grades">¿En qué grado estás?</h2>
  <div class="grade-grid">
   <button class="grade-card" onclick="startGame(2)"><span class="emoji">🪙</span><strong>2.º secundaria</strong><small>Mi dinero, mis decisiones</small><span class="go">↗</span></button>
@@ -192,14 +188,12 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
   <button class="grade-card" onclick="startGame(4)"><span class="emoji">📊</span><strong>4.º secundaria</strong><small>Dirige una empresa</small><span class="go">↗</span></button>
   <button class="grade-card" onclick="startGame(5)"><span class="emoji">🚀</span><strong>5.º secundaria</strong><small>Construye tu futuro financiero</small><span class="go">↗</span></button>
  </div>
-
  <div class="mascot-slot">
   <div class="mascot-placeholder">✨</div>
   <div><strong>Finny te acompañará en esta misión</strong><small>Espacio reservado para incorporar la imagen oficial de la mascota de NexFin Academy.</small></div>
  </div>
  <div class="note">⏱️ Duración aproximada: 5–7 minutos. No necesitas registrarte. Puedes pensar con calma: aquí importa aprender a decidir, no responder rápido.</div>
 </section>
-
 <section id="game" class="screen">
  <div class="game-head">
   <div class="game-grade" id="gradeLabel"></div>
@@ -207,12 +201,10 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
  </div>
  <div class="progress-row"><span id="progressText">DESAFÍO 1 DE 6</span><span id="answeredText">0 de 6 respondidos</span></div>
  <div class="progress"><div class="progress-fill" id="progress"></div></div>
-
  <div class="question-card">
   <div class="q-kicker" id="qKicker">MISIÓN 1 DE 6</div>
   <h2 id="qTitle"></h2>
   <p class="q-desc" id="qDesc"></p>
-
   <div class="scene">
    <div class="scene-photo">
     <img id="questionPhoto" src="" alt="Jóvenes en una situación relacionada con el desafío" loading="lazy">
@@ -221,10 +213,8 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
    </div>
    <div class="scene-icons" id="visual"></div>
   </div>
-
   <div class="options" id="options"></div>
   <div class="feedback" id="feedback" aria-live="polite"></div>
-
   <div class="nav-actions">
    <button class="secondary" id="prevBtn" onclick="previousQuestion()">← Anterior</button>
    <button class="secondary" onclick="goHome()">Salir</button>
@@ -235,7 +225,6 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
   </div>
  </div>
 </section>
-
 <section id="result" class="screen">
  <div class="result-card">
   <div class="medal" id="medal">🏅</div>
@@ -256,11 +245,11 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
  <div class="note">Tu resultado es una orientación para seguir aprendiendo. No es una calificación escolar ni se almacena en un servidor.</div>
 </section>
 </main>
-
 <footer class="footer">NexFin Academy · Educación financiera para la vida</footer>
 </div>
-
 <script>
+/* Fotografías separadas por grado para evitar repeticiones entre 2.º y 3.º.
+   Se mantienen las mismas fotografías dentro de cada recorrido temático. */
 const photos={
  school:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85",
  friends:"https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85",
@@ -268,7 +257,15 @@ const photos={
  learning:"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85",
  business:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85",
  planning:"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85",
- finance:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85"
+ finance:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85",
+
+ /* Nuevas fotografías exclusivas para 3.º de secundaria */
+ idea:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85",
+ customers:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85",
+ products:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85",
+ market:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
+ meeting:"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=85",
+ entrepreneur:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
 };
 
 const missions={
@@ -309,32 +306,32 @@ const missions={
 3:{
  title:"Activa tu idea",badge:"Emprendedor en Acción",medal:"💡",
  questions:[
-  {title:"Encuentra una oportunidad",desc:"En tu colegio muchos estudiantes olvidan llevar materiales para sus trabajos. ¿Qué oportunidad podrías explorar?",photo:"school",caption:"Observar el entorno puede inspirar una idea",visual:[["🎒","Estudiantes"],["📝","Materiales"],["💡","Oportunidad"]],options:[
+  {title:"Encuentra una oportunidad",desc:"En tu colegio muchos estudiantes olvidan llevar materiales para sus trabajos. ¿Qué oportunidad podrías explorar?",photo:"idea",caption:"Observar el entorno puede inspirar una idea",visual:[["🎒","Estudiantes"],["📝","Materiales"],["💡","Oportunidad"]],options:[
    ["Preguntar qué necesitan y evaluar ofrecer kits útiles","🔎","Primero valida si existe una necesidad real.",15],
    ["Comprar muchos productos sin consultar","📦","Podrías invertir en productos que nadie necesita.",4],
    ["Observar qué materiales se solicitan más","👀","Es un buen primer paso para conocer la demanda.",8]
   ]},
-  {title:"Escucha a tus clientes",desc:"Presentas un prototipo de tu producto. Tus compañeros dicen que es útil, pero que el diseño puede mejorar. ¿Qué haces?",photo:"teamwork",caption:"Las buenas ideas también se construyen escuchando",visual:[["🧪","Prototipo"],["💬","Opiniones"],["🔧","Mejora"]],options:[
+  {title:"Escucha a tus clientes",desc:"Presentas un prototipo de tu producto. Tus compañeros dicen que es útil, pero que el diseño puede mejorar. ¿Qué haces?",photo:"customers",caption:"Las buenas ideas también se construyen escuchando",visual:[["🧪","Prototipo"],["💬","Opiniones"],["🔧","Mejora"]],options:[
    ["Recoger opiniones y mejorar antes de producir más","🛠️","¡Así se valida una idea! Aprender del cliente reduce riesgos.",15],
    ["Ignorar las opiniones y producir en cantidad","🏭","Producir sin validar puede generar pérdidas.",4],
    ["Preguntar qué cambio sería más importante","❓","Buena decisión: conviertes comentarios en información útil.",8]
   ]},
-  {title:"¿Cuánto cuesta producir?",desc:"Para elaborar tus productos tienes un costo fijo de S/ 20 y gastas S/ 3 por cada unidad. Si vendes cada una a S/ 5, ¿cuánto aporta cada venta para cubrir el costo fijo?",photo:"business",caption:"Calcular costos antes de vender",visual:[["🏭","Fijo S/ 20"],["📦","Variable S/ 3"],["🏷️","Precio S/ 5"]],options:[
+  {title:"¿Cuánto cuesta producir?",desc:"Para elaborar tus productos tienes un costo fijo de S/ 20 y gastas S/ 3 por cada unidad. Si vendes cada una a S/ 5, ¿cuánto aporta cada venta para cubrir el costo fijo?",photo:"products",caption:"Calcular costos antes de vender",visual:[["🏭","Fijo S/ 20"],["📦","Variable S/ 3"],["🏷️","Precio S/ 5"]],options:[
    ["S/ 2 por unidad","➕","Correcto: S/ 5 − S/ 3 = S/ 2.",15],
    ["S/ 8 por unidad","💸","El costo variable se resta del precio de venta.",4],
    ["S/ 3 por unidad","🧮","Recuerda restar el costo variable al precio.",8]
   ]},
-  {title:"Punto de equilibrio",desc:"Con S/ 20 de costo fijo y S/ 2 de aporte por unidad, ¿cuántas unidades debes vender para cubrir ese costo fijo?",photo:"planning",caption:"¿Cuántas unidades necesitas vender?",visual:[["S/ 20","Costo fijo"],["S/ 2","Aporte"],["❓","Unidades"]],options:[
+  {title:"Punto de equilibrio",desc:"Con S/ 20 de costo fijo y S/ 2 de aporte por unidad, ¿cuántas unidades debes vender para cubrir ese costo fijo?",photo:"market",caption:"¿Cuántas unidades necesitas vender?",visual:[["S/ 20","Costo fijo"],["S/ 2","Aporte"],["❓","Unidades"]],options:[
    ["10 unidades","🔟","¡Correcto! S/ 20 ÷ S/ 2 = 10 unidades.",15],
    ["5 unidades","5️⃣","Necesitas cubrir los S/ 20 con aportes de S/ 2.",4],
    ["20 unidades","2️⃣0️⃣","Calcula el costo fijo dividido entre el aporte por unidad.",8]
   ]},
-  {title:"Un cliente tiene una objeción",desc:"Una persona considera que tu producto es caro. ¿Cómo respondes?",photo:"friends",caption:"Escuchar al cliente es parte del negocio",visual:[["🧑","Cliente"],["💬","Comentario"],["🤝","Respuesta"]],options:[
+  {title:"Un cliente tiene una objeción",desc:"Una persona considera que tu producto es caro. ¿Cómo respondes?",photo:"meeting",caption:"Escuchar al cliente es parte del negocio",visual:[["🧑","Cliente"],["💬","Comentario"],["🤝","Respuesta"]],options:[
    ["Escuchar, explicar el valor y evaluar su opinión","💚","Responder con respeto ayuda a construir confianza.",15],
    ["Discutir y presionar para que compre","📣","Presionar puede alejar al cliente.",4],
    ["Preguntar qué precio o característica esperaba","🗣️","Buena forma de entender mejor sus necesidades.",8]
   ]},
-  {title:"Mide el avance de tu negocio",desc:"Tu emprendimiento ya vende. ¿Qué información te ayuda a saber si está funcionando?",photo:"business",caption:"Un emprendimiento necesita revisar sus resultados",visual:[["📈","Ventas"],["🧾","Costos"],["⭐","Opiniones"]],options:[
+  {title:"Mide el avance de tu negocio",desc:"Tu emprendimiento ya vende. ¿Qué información te ayuda a saber si está funcionando?",photo:"entrepreneur",caption:"Un emprendimiento necesita revisar sus resultados",visual:[["📈","Ventas"],["🧾","Costos"],["⭐","Opiniones"]],options:[
    ["Revisar ventas, costos, ganancias y opiniones de clientes","📊","¡Excelente! Combinas datos financieros y experiencia del cliente.",15],
    ["Mirar solamente cuántos seguidores tienes","📱","Los seguidores no indican por sí solos si el negocio es rentable.",4],
    ["Contar productos vendidos y revisar gastos","🧮","Es un buen comienzo; también revisa ingresos y satisfacción.",8]
@@ -422,9 +419,7 @@ function showScreen(id){
  $(id).classList.add("active");
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
 function goHome(){showScreen("home")}
-
 function startGame(grade){
  currentGrade=grade;
  currentQuestion=0;
@@ -432,20 +427,16 @@ function startGame(grade){
  showScreen("game");
  renderQuestion();
 }
-
 function getScore(){
  return answers.reduce((sum,a)=>sum+(a?a.points:0),0);
 }
-
 function renderScore(){
  $("score").textContent=getScore();
  $("answeredText").textContent=answers.filter(Boolean).length+" de 6 respondidos";
 }
-
 function renderQuestion(){
  const q=missions[currentGrade].questions[currentQuestion];
  const saved=answers[currentQuestion];
-
  selectedIndex=saved?saved.index:null;
 
  $("gradeLabel").textContent=currentGrade+".º SECUNDARIA · "+missions[currentGrade].title.toUpperCase();
@@ -460,11 +451,11 @@ function renderQuestion(){
  $("photoFallback").style.display="none";
  photo.style.display="block";
  photo.alt=q.caption;
- photo.src=photos[q.photo]||photos.school;
  photo.onerror=()=>{
   photo.style.display="none";
   $("photoFallback").style.display="grid";
  };
+ photo.src=photos[q.photo]||photos.school;
 
  $("visual").innerHTML=q.visual.map((v,i)=>`
   <div class="visual-item" style="animation-delay:${i*.07}s">
@@ -486,13 +477,14 @@ function renderQuestion(){
   feedback.textContent="";
  }
 
+ /* Anterior se habilita en todas las preguntas posteriores a la primera. */
  $("prevBtn").disabled=currentQuestion===0;
+
  $("nextBtn").disabled=!saved;
  $("nextBtn").textContent=currentQuestion===5?"Ver mis resultados →":"Siguiente desafío →";
  updateSaveButton();
  renderScore();
 }
-
 function selectOption(index){
  selectedIndex=index;
  document.querySelectorAll(".option").forEach((button,i)=>{
@@ -501,14 +493,12 @@ function selectOption(index){
  });
  updateSaveButton();
 }
-
 function updateSaveButton(){
  const saved=answers[currentQuestion];
  const same=saved&&saved.index===selectedIndex;
  $("saveBtn").disabled=selectedIndex===null||same;
  $("saveBtn").textContent=same?"Respuesta guardada ✓":"Guardar respuesta";
 }
-
 function showFeedback(answer){
  const feedback=$("feedback");
  const style=answer.points===15?"good":answer.points===8?"mid":"low";
@@ -517,38 +507,31 @@ function showFeedback(answer){
  feedback.innerHTML="<strong>"+heading+"</strong> "+answer.feedback+
   "<br><strong>+"+answer.points+" puntos</strong>";
 }
-
 function saveAnswer(){
  if(selectedIndex===null)return;
-
  const q=missions[currentGrade].questions[currentQuestion];
  const option=q.options[selectedIndex];
-
  answers[currentQuestion]={
   index:selectedIndex,
   points:option[3],
   feedback:option[2],
   text:option[0]
  };
-
  showFeedback(answers[currentQuestion]);
  renderScore();
  $("nextBtn").disabled=false;
  updateSaveButton();
 }
-
 function previousQuestion(){
- if(currentQuestion===0)return;
+ if(currentQuestion<=0)return;
  currentQuestion--;
  renderQuestion();
 }
-
 function nextQuestion(){
  if(!answers[currentQuestion]){
   alert("Primero guarda tu respuesta para continuar.");
   return;
  }
-
  if(currentQuestion<5){
   currentQuestion++;
   renderQuestion();
@@ -556,36 +539,29 @@ function nextQuestion(){
   showResults();
  }
 }
-
 function showResults(){
  if(answers.some(a=>!a)){
   alert("Completa los seis desafíos para ver tu resultado.");
   return;
  }
-
  const final=Math.min(100,getScore()+10);
  const mission=missions[currentGrade];
-
  $("finalScore").textContent=final;
  $("medal").textContent=mission.medal;
  $("badgeName").textContent="INSIGNIA: "+mission.badge;
-
  $("resultTitle").textContent=final>=80?"¡Excelente trabajo!":
   final>=60?"¡Buen avance!":"¡Cada reto te enseña algo!";
-
  $("resultMessage").textContent=final>=80
   ?"Has demostrado un buen criterio para tomar decisiones. Sigue aplicando lo aprendido en tu vida diaria."
   :final>=60
   ?"Vas desarrollando habilidades importantes. Revisa las explicaciones y continúa practicando."
   :"Lo importante es practicar. Cada decisión es una oportunidad para aprender y mejorar.";
-
  $("reviewList").innerHTML=answers.map((a,i)=>`
   <div class="review-row">
    <span>Desafío ${i+1}: ${a.text}</span>
    <strong>${a.points} pts</strong>
   </div>`).join("")+
   `<div class="review-row"><strong>Completar la misión</strong><strong>10 pts</strong></div>`;
-
  showScreen("result");
 }
 </script>
