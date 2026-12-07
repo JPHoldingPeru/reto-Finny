@@ -159,6 +159,61 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
 }
+ 
+/* GALERÍA OFICIAL DE FINNY */
+
+.finny-gallery-wrap {
+  margin: 28px 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #dceafa;
+  border-radius: 22px;
+  text-align: center;
+}
+
+.finny-gallery-wrap h3 {
+  color: #102b55;
+  font-size: 22px;
+  font-weight: 900;
+  margin: 0 0 8px;
+}
+
+.finny-gallery-wrap p {
+  color: #64748b;
+  margin: 0 0 18px;
+}
+
+.finny-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.finny-gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  padding: 8px;
+  background: #eef6ff;
+  border: 1px solid #dceafa;
+  border-radius: 16px;
+  transition: transform .2s ease;
+}
+
+.finny-gallery img:hover {
+  transform: scale(1.04);
+}
+
+@media (max-width: 560px) {
+  .finny-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .finny-gallery img {
+    height: 125px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -214,7 +269,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
 
  <div class="mascot-slot">
    <div class="mascot-placeholder">   <img     src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%201.png"     alt="Finny, mascota oficial de NexFin"   > </div>
-  <div><strong>Finny te acompañará en esta misión</strong><small>Espacio reservado para incorporar la imagen oficial de la mascota de NexFin Academy.</small></div>
+   <div>   <strong>¡Finny te acompañará en esta misión!</strong>   <small>Tu compañero para aprender, decidir y avanzar.</small> </div>
  </div>
  <div class="note">⏱️ Duración aproximada: 5–7 minutos. No necesitas registrarte. Puedes pensar con calma: aquí importa aprender a decidir, no responder rápido.</div>
 </section>
@@ -268,7 +323,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
  </div>
  <div class="note">Tu resultado es una orientación para seguir aprendiendo. No es una calificación escolar ni se almacena en un servidor.</div>
 </section>
-</main>
+ <section class="finny-gallery-wrap">   <h3>¡Conoce a Finny!</h3>   <p>Tu compañero para aprender, decidir y avanzar.</p>    <div class="finny-gallery">     <img src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%201.png" alt="Finny 1">     <img src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%202.png" alt="Finny 2">     <img src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%203.png" alt="Finny 3">     <img src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%204.png" alt="Finny 4">     <img src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%205.png" alt="Finny 5">     <img src="https://raw.githubusercontent.com/JPHoldingPeru/reto-Finny/main/Finny%206.png" alt="Finny 6">   </div> </section>
 <footer class="footer">NexFin Academy · Educación financiera para la vida</footer>
 </div>
 <script>
