@@ -1662,20 +1662,36 @@ body{
     updateMoney();
   };
 
-  const oldChangeLanguage=window.changeLanguage;
+const oldChangeLanguage = window.changeLanguage;
 
-  if(oldChangeLanguage){
-    window.changeLanguage=function(language){
-      oldChangeLanguage(language);
+if(oldChangeLanguage){
+  window.changeLanguage = function(language){
 
-      setTimeout(()=>{
-        if(document.getElementById('game')?.classList.contains('active')){
-          window.renderQuestion();
-        }
-        window.renderScore();
+    const combo = document.querySelector('.goog-te-combo');
+
+    // Primero prepara el contenido en el idioma solicitado
+    if(combo){
+      combo.value = language;
+    }
+
+    // Redibuja la pregunta antes de traducir
+    if(document.getElementById('game')?.classList.contains('active')){
+      window.renderQuestion();
+    }
+
+    // Ahora ejecuta la traducción
+    oldChangeLanguage(language);
+
+    // Actualiza puntuación y moneda sin volver a dibujar la pregunta
+    setTimeout(()=>{
+      window.renderScore();
+
+      if(typeof updateMoney === 'function'){
         updateMoney();
-      },1800);
-    };
+      }
+    },1800);
+  };
+}
   }
 
 })();
