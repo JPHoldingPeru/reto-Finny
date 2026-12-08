@@ -2009,6 +2009,54 @@ document.addEventListener('click', function(e) {
   });
 }, true);
 </script>
+<script>
+(function() {
+  const nuevasFotos = {
+    // 2.º secundaria (6 fotos de ahorro, compras y jóvenes)
+    2: [
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com"
+    ],
+    // 3.º secundaria (6 fotos de planificación, tecnología y consumo)
+    3: [
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com"
+    ],
+    // 4.º secundaria (6 fotos de negocios, finanzas y análisis)
+    4: [
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com"
+    ],
+    // 5.º secundaria (6 fotos de emprendimiento, autos, estudios y futuro)
+    5: [
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com",
+      "https://pexels.com"
+    ]
+  };
+
+  if (typeof challengePhotos !== 'undefined') {
+    challengePhotos.splice(0, challengePhotos.length,
+      ...nuevasFotos[2], ...nuevasFotos[3], ...nuevasFotos[4], ...nuevasFotos[5]
+    );
+  }
+})();
+</script>
 
 </body>
 </html>
