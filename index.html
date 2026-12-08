@@ -936,84 +936,10 @@ function toggleFinnyMessage(index){
   }
 }
 
+
 /* =====================================================
-   MÚSICA INSTRUMENTAL DINÁMICA
-   Generada en el navegador. No usa archivos externos.
-   Se activa únicamente cuando el estudiante pulsa el botón.
+   MÚSICA FINNY — VERSIÓN CORREGIDA
 ===================================================== */
-let audioContext=null;
-let musicEnabled=false;
-let musicTimer=null;
-let musicStep=0;
-let masterGain=null;
-
-const melody=[
-  261.63,329.63,392.00,523.25,
-  440.00,392.00,329.63,293.66,
-  261.63,329.63,392.00,440.00,
-  523.25,440.00,392.00,329.63,
-  293.66,349.23,440.00,587.33,
-  523.25,440.00,349.23,329.63
-];
-
-const chords=[
-  [130.81,164.81,196.00],
-  [146.83,174.61,220.00],
-  [110.00,138.59,164.81],
-  [130.81,164.81,196.00],
-  [146.83,174.61,220.00],
-  [130.81,164.81,196.00]
-];
-
-function playNote(frequency,duration,volume,type="sine",delay=0){
-  if(!audioContext||!masterGain||!musicEnabled)return;
-
-  const oscillator=audioContext.createOscillator();
-  const gain=audioContext.createGain();
-  const start=audioContext.currentTime+delay;
-
-  oscillator.type=type;
-  oscillator.frequency.setValueAtTime(frequency,start);
-
-  gain.gain.setValueAtTime(0.0001,start);
-  gain.gain.exponentialRampToValueAtTime(volume,start+0.035);
-  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
-
-  oscillator.connect(gain);
-  gain.connect(masterGain);
-
-  oscillator.start(start);
-  oscillator.stop(start+duration+0.04);
-}
-
-function playMusicStep(){
-  if(!musicEnabled)return;
-
-  const note=melody[musicStep%melody.length];
-  const chord=chords[Math.floor(musicStep/4)%chords.length];
-
-  // Melodía principal
-  playNote(note,0.62,0.075,"sine");
-
-  // Nota armónica más aguda
-  playNote(note*2,0.34,0.018,"sine",0.08);
-
-  // Bajo y acompañamiento armónico
-  if(musicStep%4===0){
-    chord.forEach((frequency,index)=>{
-      playNote(frequency,1.55,0.018,"triangle",index*0.045);
-    });
-
-    playNote(chord[0]/2,1.2,0.025,"sine",0.02);
-  }
-
-  // Pequeño acento musical
-  if(musicStep%8===6){
-    playNote(note*1.5,0.24,0.018,"sine",0.12);
-  }
-
-  musicStep++;
-}
 
 let audioContext = null;
 let masterGain = null;
@@ -1021,53 +947,28 @@ let musicInterval = null;
 let musicEnabled = false;
 let musicStep = 0;
 
-function startFinnyMusic(){
-  if(musicEnabled) return;
+const finnyMelody = [
+  523.25, 659.25, 783.99, 659.25,
+  587.33, 698.46, 880.00, 698.46,
+  523.25, 659.25, 783.99, 880.00,
+  783.99, 698.46, 659.25, 587.33,
+  523.25, 587.33, 659.25, 783.99,
+  880.00, 783.99, 698.46, 659.25
+];
 
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  if(!AudioCtx) return;
+const finnyBass = [
+  130.81, 146.83, 164.81, 146.83,
+  130.81, 164.81, 146.83, 130.81
+];
 
-  if(!audioContext){
-    audioContext = new AudioCtx();
-    masterGain = audioContext.createGain();
-    masterGain.gain.value = 0.0001;
-    masterGain.connect(audioContext.destination);
-  }
-
-  audioContext.resume().then(()=>{
-    if(!musicEnabled) return;
-
-    const now = audioContext.currentTime;
-    masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
-    masterGain.gain.linearRampToValueAtTime(0.28, now + 0.35);
-
-    if(musicInterval) clearInterval(musicInterval);
-
-    musicInterval = setInterval(()=>{
-      if(!musicEnabled || !audioContext) return;
-
-      const melody = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];
-      const note = melody[musicStep % melody.length];
-
-      playFinnyNote(note, 0.16, 0.10);
-      if(musicStep % 4 === 0){
-        playFinnyNote(note / 2, 0.28, 0.045);
-      }
-
-      musicStep++;
-    }, 420);
-  });
-}
-
-function playFinnyNote(frequency, duration, volume){
+function playFinnyNote(frequency, duration, volume, type="sine", delay=0){
   if(!musicEnabled || !audioContext || !masterGain) return;
 
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
-  const now = audioContext.currentTime;
+  const now = audioContext.currentTime + delay;
 
-  oscillator.type = "sine";
+  oscillator.type = type;
   oscillator.frequency.setValueAtTime(frequency, now);
 
   gain.gain.setValueAtTime(0.0001, now);
@@ -1078,7 +979,79 @@ function playFinnyNote(frequency, duration, volume){
   gain.connect(masterGain);
 
   oscillator.start(now);
-  oscillator.stop(now + duration + 0.03);
+  oscillator.stop(now + duration + 0.04);
+}
+
+function playMusicStep(){
+  if(!musicEnabled || !audioContext) return;
+
+  const note = finnyMelody[musicStep % finnyMelody.length];
+  const bass = finnyBass[Math.floor(musicStep / 4) % finnyBass.length];
+
+  playFinnyNote(note, 0.30, 0.075, "sine");
+  playFinnyNote(note * 2, 0.18, 0.018, "sine", 0.06);
+
+  if(musicStep % 4 === 0){
+    playFinnyNote(bass, 0.65, 0.035, "triangle");
+    playFinnyNote(bass * 1.5, 0.48, 0.012, "sine", 0.08);
+  }
+
+  if(musicStep % 8 === 6){
+    playFinnyNote(note * 1.5, 0.20, 0.025, "sine", 0.08);
+  }
+
+  musicStep++;
+}
+
+async function startFinnyMusic(){
+  if(musicEnabled) return;
+
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioCtx){
+    alert("Tu navegador no permite reproducir esta música.");
+    return;
+  }
+
+  try{
+    if(!audioContext){
+      audioContext = new AudioCtx();
+      masterGain = audioContext.createGain();
+      masterGain.gain.value = 0.0001;
+      masterGain.connect(audioContext.destination);
+    }
+
+    musicEnabled = true;
+    updateMusicButton();
+
+    await audioContext.resume();
+
+    if(!musicEnabled) return;
+
+    const now = audioContext.currentTime;
+
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(0.0001, now);
+    masterGain.gain.linearRampToValueAtTime(0.20, now + 0.4);
+
+    if(musicInterval) clearInterval(musicInterval);
+
+    musicStep = 0;
+    playMusicStep();
+
+    musicInterval = setInterval(playMusicStep, 420);
+
+  }catch(error){
+    musicEnabled = false;
+
+    if(musicInterval){
+      clearInterval(musicInterval);
+      musicInterval = null;
+    }
+
+    updateMusicButton();
+    console.error("Error al iniciar la música:", error);
+  }
 }
 
 function stopFinnyMusic(){
@@ -1091,22 +1064,13 @@ function stopFinnyMusic(){
 
   if(audioContext && masterGain){
     const now = audioContext.currentTime;
+
     masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+    masterGain.gain.setValueAtTime(
+      Math.max(masterGain.gain.value, 0.0001),
+      now
+    );
     masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.25);
-  }
-}
-
-  if(masterGain&&audioContext){
-    const now=audioContext.currentTime;
-    masterGain.gain.cancelScheduledValues(now);
-    masterGain.gain.setTargetAtTime(0.0001,now,0.08);
-
-    setTimeout(()=>{
-      if(!musicEnabled&&masterGain&&audioContext){
-        masterGain.gain.setValueAtTime(0.72,audioContext.currentTime);
-      }
-    },350);
   }
 
   updateMusicButton();
@@ -1121,15 +1085,19 @@ function toggleMusic(){
 }
 
 function updateMusicButton(){
-  const button=$("musicBtn");
-  if(!button)return;
+  const button = $("musicBtn");
+  if(!button) return;
 
-  button.textContent=musicEnabled
-    ?"🔇 Silenciar música"
-    :"🎵 Activar música";
+  button.textContent = musicEnabled
+    ? "🔇 Silenciar música"
+    : "🎵 Activar música";
 
-  button.setAttribute("aria-pressed",musicEnabled?"true":"false");
+  button.setAttribute(
+    "aria-pressed",
+    musicEnabled ? "true" : "false"
+  );
 }
+
 
 /* =====================================================
    INICIO
