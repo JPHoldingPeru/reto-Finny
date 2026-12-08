@@ -1895,18 +1895,13 @@ if(oldChangeLanguage){
       }, 400);
     }
   };
-
-  const observer = new MutationObserver(() => {
-    clearTimeout(currencyTimer);
-    currencyTimer = setTimeout(applyCurrency, 350);
-  });
-
   window.addEventListener('load', () => {
     updateLanguageButtons();
     updateGradeCards('es');
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    applyCurrency();
   });
-})();
+
+ })();
 </script>
 
 <script>
@@ -1915,6 +1910,23 @@ if(oldChangeLanguage){
   document.body.appendChild(gtScript);
 </script>
 
+<style>
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+.goog-te-gadget,
+iframe.skiptranslate,
+body > .skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+html, body {
+  top: 0px !important;
+  margin-top: 0px !important;
+  position: static !important;
+}
+</style>
 
 </body>
 </html>
