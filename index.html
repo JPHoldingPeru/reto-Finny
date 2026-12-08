@@ -2010,19 +2010,16 @@ document.addEventListener('click', function(e) {
 }, true);
 </script>
 <script>
+<script>
 (function() {
   const ids = [
-    // 2.º secundaria
     "5306450", "5212658", "8457292", "17785025", "6238017", "32587864",
-    // 3.º secundaria
     "6146997", "5306459", "5553660", "5538334", "6214558", "6147065",
-    // 4.º secundaria
     "8199194", "34526426", "8499596", "8456133", "17114440", "7395453",
-    // 5.º secundaria
     "5553958", "12373431", "7396509", "19623248", "8499540", "8419249"
   ];
 
-  const base = "https://images." + "https://pexels.com";
+  const base = ["https:", "", "images" + ".pexels" + ".com", "photos", ""].join("/");
   const params = "?auto=compress&cs=tinysrgb&w=1000";
 
   if (typeof challengePhotos !== 'undefined') {
@@ -2033,14 +2030,6 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 
-
-  if (typeof challengePhotos !== 'undefined') {
-    challengePhotos.splice(0, challengePhotos.length,
-      ...nuevasFotos[2], ...nuevasFotos[3], ...nuevasFotos[4], ...nuevasFotos[5]
-    );
-  }
-})();
-</script>
 
 </body>
 </html>
