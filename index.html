@@ -756,6 +756,7 @@ function renderScore(){
 }
 
 
+
 function renderQuestion(){
   const q=missions[currentGrade].questions[currentQuestion];
   const saved=answers[currentQuestion];
@@ -770,40 +771,81 @@ function renderQuestion(){
     pt:{symbol:'R$',name:'reais'}
   }[lang] || {symbol:'S/',name:'soles'};
 
+  const labels={
+    es:{
+      mission:'MISIÓN',
+      challenge:'DESAFÍO',
+      results:'Ver mis resultados →',
+      next:'Siguiente desafío →'
+    },
+    en:{
+      mission:'MISSION',
+      challenge:'CHALLENGE',
+      results:'View my results →',
+      next:'Next challenge →'
+    },
+    pt:{
+      mission:'MISSÃO',
+      challenge:'DESAFIO',
+      results:'Ver meus resultados →',
+      next:'Próximo desafio →'
+    }
+  }[lang] || {
+    mission:'MISIÓN',
+    challenge:'DESAFÍO',
+    results:'Ver mis resultados →',
+    next:'Siguiente desafío →'
+  };
+
   function localizeMoney(text){
     return String(text)
-      .replace(/S\/\s*/gi,currency.symbol+' ')
+      .replace(/(?:S\/|R\$|\$)\s*(?=\d)/gi,currency.symbol)
       .replace(/\bsoles\b/gi,currency.name)
       .replace(/\bsol\b/gi,currency.name);
   }
 
-const gradeNames={
-  es:{
-    2:"2.º DE SECUNDARIA",
-    3:"3.º DE SECUNDARIA",
-    4:"4.º DE SECUNDARIA",
-    5:"5.º DE SECUNDARIA"
-  },
-  en:{
-    2:"8TH GRADE",
-    3:"9TH GRADE",
-    4:"10TH GRADE",
-    5:"11TH GRADE"
-  },
-  pt:{
-    2:"8º ANO DO ENSINO FUNDAMENTAL",
-    3:"9º ANO DO ENSINO FUNDAMENTAL",
-    4:"1º ANO DO ENSINO MÉDIO",
-    5:"2º ANO DO ENSINO MÉDIO"
-  }
-};
+  const gradeNames={
+    es:{
+      2:"2.º DE SECUNDARIA",
+      3:"3.º DE SECUNDARIA",
+      4:"4.º DE SECUNDARIA",
+      5:"5.º DE SECUNDARIA"
+    },
+    en:{
+      2:"8TH GRADE",
+      3:"9TH GRADE",
+      4:"10TH GRADE",
+      5:"11TH GRADE"
+    },
+    pt:{
+      2:"8º ANO DO ENSINO FUNDAMENTAL",
+      3:"9º ANO DO ENSINO FUNDAMENTAL",
+      4:"1º ANO DO ENSINO MÉDIO",
+      5:"2º ANO DO ENSINO MÉDIO"
+    }
+  };
 
-$("gradeLabel").textContent=
-  gradeNames[lang][currentGrade]+" · "+
-  missions[currentGrade].title.toUpperCase();
-  $("qKicker").textContent="MISIÓN "+(currentQuestion+1)+" DE 6";
-  $("progressText").textContent="DESAFÍO "+(currentQuestion+1)+" DE 6";
-  $("progress").style.width=((currentQuestion+1)/6*100)+"%";
+  $("gradeLabel").textContent=
+    gradeNames[lang][currentGrade]+" · "+
+    missions[currentGrade].title.toUpperCase();
+
+  $("qKicker").textContent=
+    labels.mission+" "+(currentQuestion+1)+" DE 6";
+
+  $("progressText").textContent=
+    labels.challenge+" "+(currentQuestion+1)+" DE 6";
+
+  if(lang==='en'){
+    $("qKicker").textContent=
+      labels.mission+" "+(currentQuestion+1)+" OF 6";
+
+    $("progressText").textContent=
+      labels.challenge+" "+(currentQuestion+1)+" OF 6";
+  }
+
+  $("progress").style.width=
+    ((currentQuestion+1)/6*100)+"%";
+
   $("qTitle").textContent=localizeMoney(q.title);
   $("qDesc").textContent=localizeMoney(q.desc);
   $("photoCaption").textContent=localizeMoney(q.caption);
@@ -823,7 +865,8 @@ $("gradeLabel").textContent=
 
   $("visual").innerHTML=q.visual.map((v,i)=>`
     <div class="visual-item" style="animation-delay:${i*.07}s">
- <span>${v[0]}</span><b>${localizeMoney(v[1]).replace(/S\/\s*/gi,currency.symbol+' ')}</b>
+      <span>${v[0]}</span>
+      <b>${localizeMoney(v[1])}</b>
     </div>
   `).join("");
 
@@ -853,13 +896,15 @@ $("gradeLabel").textContent=
 
   $("prevBtn").disabled=currentQuestion===0;
   $("nextBtn").disabled=!saved;
+
   $("nextBtn").textContent=currentQuestion===5
-    ?"Ver mis resultados →"
-    :"Siguiente desafío →";
+    ?labels.results
+    :labels.next;
 
   updateSaveButton();
   renderScore();
 }
+
 
 function selectOption(index){
   selectedIndex=index;
