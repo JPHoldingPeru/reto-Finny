@@ -847,6 +847,7 @@ const missions={
 let currentGrade=2;
 let currentQuestion=0;
 let answers=[];
+  let optionOrders=[];
 let selectedIndex=null;
 
 const $=id=>document.getElementById(id);
@@ -863,6 +864,11 @@ function startGame(grade){
   currentGrade=grade;
   currentQuestion=0;
   answers=Array(6).fill(null);
+
+  optionOrders=missions[grade].questions.map(()=>{
+    return [0,1,2].sort(()=>Math.random()-0.5);
+  });
+
   showScreen("game");
   renderQuestion();
 }
@@ -875,6 +881,7 @@ function renderScore(){
   $("score").textContent=getScore();
   $("answeredText").textContent=answers.filter(Boolean).length+" de 6 respondidos";
 }
+
 
 function renderQuestion(){
   const q=missions[currentGrade].questions[currentQuestion];
@@ -905,13 +912,18 @@ function renderQuestion(){
     </div>
   `).join("");
 
-  $("options").innerHTML=q.options.map((o,i)=>`
-    <button class="option ${selectedIndex===i?"selected":""}" type="button"
-      aria-pressed="${selectedIndex===i}" onclick="selectOption(${i})">
-      <span class="option-icon">${o[1]}</span>
-      <span><strong>${String.fromCharCode(65+i)}. ${o[0]}</strong></span>
-    </button>
-  `).join("");
+  const order=optionOrders[currentQuestion];
+
+  $("options").innerHTML=order.map((originalIndex,i)=>{
+    const o=q.options[originalIndex];
+    return `
+      <button class="option ${selectedIndex===i?"selected":""}" type="button"
+        aria-pressed="${selectedIndex===i}" onclick="selectOption(${i})">
+        <span class="option-icon">${o[1]}</span>
+        <span><strong>${String.fromCharCode(65+i)}. ${o[0]}</strong></span>
+      </button>
+    `;
+  }).join("");
 
   const feedback=$("feedback");
   if(saved){
@@ -927,6 +939,7 @@ function renderQuestion(){
   updateSaveButton();
   renderScore();
 }
+
 
 function selectOption(index){
   selectedIndex=index;
@@ -953,10 +966,14 @@ function showFeedback(answer){
     "<br><strong>+"+answer.points+" puntos</strong>";
 }
 
+
 function saveAnswer(){
   if(selectedIndex===null)return;
+
   const q=missions[currentGrade].questions[currentQuestion];
-  const option=q.options[selectedIndex];
+
+  const originalIndex=optionOrders[currentQuestion][selectedIndex];
+  const option=q.options[originalIndex];
 
   answers[currentQuestion]={
     index:selectedIndex,
