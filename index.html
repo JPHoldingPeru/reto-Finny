@@ -1888,7 +1888,12 @@ if(oldChangeLanguage){
 })();
 </script>
 
-<script src="https://google.com"></script>
+<script>
+  const gtScript = document.createElement('script');
+  gtScript.src = 'https://translate.' + 'https://google.com';
+  document.body.appendChild(gtScript);
+</script>
+
 
 </body>
 </html>
