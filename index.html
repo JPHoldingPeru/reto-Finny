@@ -800,7 +800,7 @@ function renderQuestion(){
 
   $("visual").innerHTML=q.visual.map((v,i)=>`
     <div class="visual-item" style="animation-delay:${i*.07}s">
-      <span>${v[0]}</span><b>${localizeMoney(v[1])}</b>
+ <span>${v[0]}</span><b>${localizeMoney(v[1]).replace(/S\/\s*/gi,currency.symbol+' ')}</b>
     </div>
   `).join("");
 
