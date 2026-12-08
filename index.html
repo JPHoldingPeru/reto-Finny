@@ -1168,131 +1168,7 @@ function updateMusicButton(){
 renderScore();
 updateMusicButton();
 </script>
-  <div id="languageSelector">
-  <button type="button" onclick="changeLanguage('es')">ES</button>
-  <button type="button" onclick="changeLanguage('en')">EN</button>
-  <button type="button" onclick="changeLanguage('pt')">PT</button>
-</div>
-
-<style>
-#languageSelector{
-  position:fixed;
-  top:12px;
-  right:12px;
-  z-index:99999;
-  display:flex;
-  gap:5px;
-  padding:5px;
-  background:white;
-  border:1px solid #dceafa;
-  border-radius:30px;
-  box-shadow:0 3px 12px #102b5525;
-}
-#languageSelector button{
-  border:0;
-  border-radius:20px;
-  padding:8px 11px;
-  background:#eaf5ff;
-  color:#102b55;
-  font-weight:bold;
-  cursor:pointer;
-}
-#languageSelector button.active{
-  background:#102b55;
-  color:white;
-}
-</style>
-
-<div id="google_translate_element"
-     style="position:absolute;left:-9999px"></div>
-
-<script>
-function googleTranslateElementInit(){
-  new google.translate.TranslateElement({
-    pageLanguage:'es',
-    includedLanguages:'es,en,pt',
-    autoDisplay:false
-  },'google_translate_element');
-}
-
-function changeLanguage(language){
-  const combo=document.querySelector('.goog-te-combo');
-
-  if(!combo){
-    alert('El traductor todavía está cargando. Intenta nuevamente.');
-    return;
-  }
-
-  combo.value=language;
-  combo.dispatchEvent(new Event('change'));
-
-  document.querySelectorAll('#languageSelector button')
-    .forEach(button=>{
-      button.classList.toggle(
-        'active',
-        button.textContent.toLowerCase()===language
-      );
-    });
-}
-</script>
-
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-  <style>
-.goog-te-banner-frame,
-.goog-te-balloon-frame,
-#goog-gt-tt{
-  display:none!important;
-}
-body{
-  top:0!important;
-  position:static!important;
-}
-.skiptranslate{
-  display:none!important;
-}
-#languageSelector{
-  display:flex!important;
-}
-</style>
-
-<script>
-window.addEventListener('load',()=>{
-  document.querySelector(
-    '#languageSelector button[onclick*="es"]'
-  )?.classList.add('active');
-});
-</script>
-  <script>
-(function(){
-  <script>
-(function(){
-  const currencySymbols = {
-    es: 'S/',
-    en: '$',
-    pt: 'R$'
-  };
-
-  const currencyNames = {
-    es: 'soles',
-    en: 'dollars',
-    pt: 'reais'
-  };
-
-  function applyCurrency(language){
-    const symbol = currencySymbols[language] || 'S/';
-    const name = currencyNames[language] || 'soles';
-
-    document.querySelectorAll('body *').forEach(element=>{
-      if(element.children.length === 0 && element.textContent){
-        element.textContent = element.textContent
-          .replace(/S\/\s*/gi, symbol + ' ')
-          .replace(/\bsoles\b/gi, name)
-          .replace(/\bsol\b/gi, name);
-      }
-    });
-  }
-
-
+  
 <div id="languageSelector" aria-label="Seleccionar idioma">
   <button type="button" data-lang="es" onclick="changeLanguage('es')">ES</button>
   <button type="button" data-lang="en" onclick="changeLanguage('en')">EN</button>
@@ -1304,7 +1180,7 @@ window.addEventListener('load',()=>{
   position:fixed;
   top:12px;
   right:12px;
-  z-index:99999;
+  z-index:999999;
   display:flex;
   gap:5px;
   padding:5px;
@@ -1326,8 +1202,6 @@ window.addEventListener('load',()=>{
   background:#102b55;
   color:white;
 }
-
-/* Mantiene el traductor disponible, pero fuera de la pantalla */
 #google_translate_element{
   position:fixed!important;
   left:-10000px!important;
@@ -1349,117 +1223,129 @@ body{
 <div id="google_translate_element"></div>
 
 <script>
-let selectedLanguage = 'es';
+(function(){
 
-function googleTranslateElementInit(){
-  new google.translate.TranslateElement({
-    pageLanguage:'es',
-    includedLanguages:'es,en,pt',
-    autoDisplay:false
-  },'google_translate_element');
+  let selectedLanguage='es';
+  let currencyTimer=null;
 
-  setTimeout(()=>{
-    const combo=document.querySelector('.goog-te-combo');
-    if(combo){
-      combo.value=selectedLanguage;
-      updateLanguageButtons();
-    }
-  },800);
-}
-
-function updateLanguageButtons(){
-  document.querySelectorAll('#languageSelector button').forEach(button=>{
-    button.classList.toggle(
-      'active',
-      button.dataset.lang===selectedLanguage
-    );
-  });
-}
-
-function changeLanguage(language){
-  if(!['es','en','pt'].includes(language)) return;
-
-  selectedLanguage=language;
-  updateLanguageButtons();
-
-  const combo=document.querySelector('.goog-te-combo');
-
-  if(!combo){
-    setTimeout(()=>{
-      const availableCombo=document.querySelector('.goog-te-combo');
-      if(availableCombo){
-        availableCombo.value=language;
-        availableCombo.dispatchEvent(new Event('change'));
-        setTimeout(applyCurrency,1000);
-      }
-    },1000);
-    return;
-  }
-
-  combo.value=language;
-  combo.dispatchEvent(new Event('change'));
-
-  setTimeout(applyCurrency,1000);
-  setTimeout(applyCurrency,2200);
-}
-
-/* Convierte los símbolos monetarios sin alterar las cantidades */
-function applyCurrency(){
-  const symbols={
+  const currencySymbols={
     es:'S/',
     en:'$',
     pt:'R$'
   };
 
-  const symbol=symbols[selectedLanguage] || 'S/';
-
-  const walker=document.createTreeWalker(
-    document.body,
-    NodeFilter.SHOW_TEXT
-  );
-
-  let node;
-
-  while(node=walker.nextNode()){
-    if(!node.nodeValue || !node.nodeValue.trim()) continue;
-
-    if(node.parentElement?.closest(
-      'script,style,#languageSelector,#google_translate_element'
-    )) continue;
-
-    node.nodeValue=node.nodeValue.replace(
-      /(?:S\/|\$|R\$)\s*(?=\d)/g,
-      symbol+' '
-    );
+  function updateLanguageButtons(){
+    document.querySelectorAll('#languageSelector button')
+      .forEach(button=>{
+        button.classList.toggle(
+          'active',
+          button.dataset.lang===selectedLanguage
+        );
+      });
   }
-}
 
-/* Actualiza textos monetarios que aparecen al avanzar de pregunta */
-let currencyTimer;
+  window.googleTranslateElementInit=function(){
+    new google.translate.TranslateElement({
+      pageLanguage:'es',
+      includedLanguages:'es,en,pt',
+      autoDisplay:false
+    },'google_translate_element');
 
-const currencyObserver=new MutationObserver(()=>{
-  clearTimeout(currencyTimer);
-  currencyTimer=setTimeout(applyCurrency,350);
-});
+    setTimeout(()=>{
+      const combo=document.querySelector('.goog-te-combo');
 
-window.addEventListener('load',()=>{
-  updateLanguageButtons();
+      if(combo && selectedLanguage!=='es'){
+        combo.value=selectedLanguage;
+        combo.dispatchEvent(new Event('change'));
+      }
 
-  currencyObserver.observe(document.body,{
-    childList:true,
-    subtree:true,
-    characterData:true
+      updateLanguageButtons();
+    },1000);
+  };
+
+  function applyCurrency(){
+    const symbol=currencySymbols[selectedLanguage] || 'S/';
+    const walker=document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while((node=walker.nextNode())){
+      if(!node.nodeValue || !node.nodeValue.trim()) continue;
+
+      if(node.parentElement?.closest(
+        'script,style,#languageSelector,#google_translate_element'
+      )) continue;
+
+      const updated=node.nodeValue.replace(
+        /(?:S\/|R\$|\$)\s*(?=\d)/g,
+        symbol+' '
+      );
+
+      if(updated!==node.nodeValue){
+        node.nodeValue=updated;
+      }
+    }
+  }
+
+  window.changeLanguage=function(language){
+    if(!['es','en','pt'].includes(language)) return;
+
+    selectedLanguage=language;
+    updateLanguageButtons();
+
+    function translate(){
+      const combo=document.querySelector('.goog-te-combo');
+
+      if(!combo){
+        return false;
+      }
+
+      combo.value=language;
+      combo.dispatchEvent(new Event('change'));
+
+      setTimeout(applyCurrency,1200);
+      setTimeout(applyCurrency,2500);
+
+      return true;
+    }
+
+    if(!translate()){
+      let attempts=0;
+
+      const retry=setInterval(()=>{
+        attempts++;
+
+        if(translate() || attempts>=15){
+          clearInterval(retry);
+        }
+      },500);
+    }
+  };
+
+  const observer=new MutationObserver(()=>{
+    clearTimeout(currencyTimer);
+    currencyTimer=setTimeout(applyCurrency,400);
   });
 
-  setTimeout(applyCurrency,1500);
-});
+  window.addEventListener('load',()=>{
+    updateLanguageButtons();
+
+    observer.observe(document.body,{
+      childList:true,
+      subtree:true,
+      characterData:true
+    });
+
+    setTimeout(applyCurrency,1500);
+  });
+
+})();
 </script>
 
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
-</html>
-
-</script>
- </body>
 </html>
