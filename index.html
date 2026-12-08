@@ -1222,5 +1222,43 @@ window.addEventListener('load',()=>{
   )?.classList.add('active');
 });
 </script>
+  <script>
+(function(){
+  const currencySymbols = {
+    es: 'S/',
+    en: '$',
+    pt: 'R$'
+  };
+
+  const currencyNames = {
+    es: 'soles',
+    en: 'dollars',
+    pt: 'reais'
+  };
+
+  const originalChangeLanguage = window.changeLanguage;
+
+  window.changeLanguage = function(language){
+    if(typeof originalChangeLanguage === 'function'){
+      originalChangeLanguage(language);
+    }
+
+    setTimeout(()=>{
+      document.querySelectorAll('body *').forEach(element=>{
+        if(element.children.length === 0 && element.textContent){
+          let text = element.textContent;
+
+          text = text
+            .replace(/S\/\s*/g, currencySymbols[language] + ' ')
+            .replace(/\bsoles\b/gi, currencyNames[language])
+            .replace(/\bsol\b/gi, currencyNames[language]);
+
+          element.textContent = text;
+        }
+      });
+    },1000);
+  };
+})();
+</script>
 </body>
 </html>
