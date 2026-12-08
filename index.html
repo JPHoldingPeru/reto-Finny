@@ -197,30 +197,50 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
   <h2 class="section-title" id="grades">¿En qué grado estás?</h2>
 
   <div class="grade-grid">
-    <button class="grade-card" onclick="startGame(2)">
-      <span class="emoji">🪙</span>
-      <strong>2.º secundaria</strong>
-      <small>13–14 años · Mi dinero, mis decisiones</small>
-      <span class="go">↗</span>
-    </button>
-    <button class="grade-card" onclick="startGame(3)">
-      <span class="emoji">💡</span>
-      <strong>3.º secundaria</strong>
-      <small>14–15 años · Activa tu idea</small>
-      <span class="go">↗</span>
-    </button>
-    <button class="grade-card" onclick="startGame(4)">
-      <span class="emoji">📊</span>
-      <strong>4.º secundaria</strong>
-      <small>15–16 años · Dirige una empresa</small>
-      <span class="go">↗</span>
-    </button>
-    <button class="grade-card" onclick="startGame(5)">
-      <span class="emoji">🚀</span>
-      <strong>5.º secundaria</strong>
-      <small>16–17 años · Construye tu futuro financiero</small>
-      <span class="go">↗</span>
-    </button>
+ 
+<button class="grade-card" onclick="startGame(2)">
+  <span class="emoji">🪙</span>
+  <strong data-es="2.º secundaria" data-en="8th grade" data-pt="8.º ano do ensino fundamental">2.º secundaria</strong>
+  <small data-es="13–14 años · Mi dinero, mis decisiones" data-en="13–14 years old · My money, my decisions" data-pt="13–14 anos · Meu dinheiro, minhas decisões">13–14 años · Mi dinero, mis decisiones</small>
+  <span class="go">↗</span>
+</button>
+
+<button class="grade-card" onclick="startGame(3)">
+  <span class="emoji">💡</span>
+  <strong data-es="3.º secundaria" data-en="9th grade" data-pt="9.º ano do ensino fundamental">3.º secundaria</strong>
+  <small data-es="14–15 años · Activa tu idea" data-en="14–15 years old · Activate your idea" data-pt="14–15 anos · Coloque sua ideia em ação">14–15 años · Activa tu idea</small>
+  <span class="go">↗</span>
+</button>
+
+<button class="grade-card" onclick="startGame(4)">
+  <span class="emoji">📊</span>
+  <strong data-es="4.º secundaria" data-en="10th grade" data-pt="1.º ano do ensino médio">4.º secundaria</strong>
+  <small data-es="15–16 años · Dirige una empresa" data-en="15–16 years old · Run a company" data-pt="15–16 anos · Administre uma empresa">15–16 años · Dirige una empresa</small>
+  <span class="go">↗</span>
+</button>
+
+<button class="grade-card" onclick="startGame(5)">
+  <span class="emoji">🚀</span>
+  <strong data-es="5.º secundaria" data-en="11th grade" data-pt="2.º ano do ensino médio">5.º secundaria</strong>
+  <small data-es="16–17 años · Construye tu futuro financiero" data-en="16–17 years old · Build your financial future" data-pt="16–17 anos · Construa seu futuro financeiro">16–17 años · Construye tu futuro financiero</small>
+  <span class="go">↗</span>
+</button>
+
+<script>
+function updateGradeCardLanguage(lang){
+  document.querySelectorAll('.grade-card [data-es]').forEach(el=>{
+    el.textContent=el.dataset[lang] || el.dataset.es;
+  });
+}
+
+document.querySelectorAll('#languageSelector button').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const lang=button.dataset.lang || button.textContent.trim().toLowerCase();
+    setTimeout(()=>updateGradeCardLanguage(lang),1500);
+  });
+});
+</script>
+
   </div>
 
   <div class="mascot-slot">
