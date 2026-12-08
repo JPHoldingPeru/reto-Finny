@@ -1838,14 +1838,27 @@ if(oldChangeLanguage){
   }
 
   const originalRenderQuestion = window.renderQuestion;
+  const originalRenderQuestion = window.renderQuestion;
   window.renderQuestion = function() {
     if (originalRenderQuestion) originalRenderQuestion();
+
     const label = document.getElementById('gradeLabel');
     if (label && window.missions && gradeLabels[selectedLanguage]) {
       label.textContent = gradeLabels[selectedLanguage][currentGrade] + ' · ' + missions[currentGrade].title.toUpperCase();
     }
-    applyCurrency();
+
+    const symbol = currencySymbols[selectedLanguage] || 'S/';
+    const gameScreen = document.getElementById('game');
+    if (gameScreen) {
+      gameScreen.innerHTML = gameScreen.innerHTML.replace(
+        /((?:S\/|R\$|\$)\s*\d[\d.,]*)/g,
+        match => `<span class="notranslate money-tag">${match.replace(/(?:S\/|R\$|\$)\s*/, symbol + ' ')}</span>`
+      );
+    }
+
+    setTimeout(applyCurrency, 800);
   };
+
 
   window.googleTranslateElementInit = function() {
     new google.translate.TranslateElement({
