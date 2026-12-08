@@ -2032,163 +2032,114 @@ document.addEventListener('click', function(e) {
 
 <script>
 (function() {
-  const homeSection = document.getElementById('home');
-  const mascotSlot = homeSection ? homeSection.querySelector('.mascot-slot') : null;
-  if (!homeSection || !mascotSlot) return;
+  if (document.getElementById('finnyPortadaTools')) return;
+  const mascotSlot = document.querySelector('#home .mascot-slot');
+  if (!mascotSlot) return;
 
-  const wrapper = document.createElement('div');
-  wrapper.id = 'finnyPortadaTools';
-  wrapper.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:26px;';
-
-  wrapper.innerHTML = `
-    <!-- 1. MINI CALCULADORA DE AHORRO -->
-    <div style="background:#fff;border:1px solid #e5edf5;border-radius:22px;padding:22px;box-shadow:0 14px 38px #17365d16;">
-      <div style="color:#2477d4;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;">
-        🧮 SIMULADOR RÁPIDO
-      </div>
-      <h3 style="color:#102b55;font-size:19px;margin:6px 0 12px;">El poder de tu ahorro</h3>
-
-      <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#20324b;margin-bottom:4px;">
-        <span>Ahorro semanal:</span>
-        <span id="calcWeeklyVal" style="color:#2477d4;font-weight:900;">S/ 20</span>
-      </label>
-      <input id="calcWeekly" type="range" min="5" max="100" step="5" value="20"
-             style="width:100%;accent-color:#2477d4;margin-bottom:12px;cursor:pointer;">
-
-      <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#20324b;margin-bottom:4px;">
-        <span>Tiempo:</span>
-        <span id="calcMonthsVal" style="color:#2477d4;font-weight:900;">6 meses</span>
-      </label>
-      <input id="calcMonths" type="range" min="1" max="24" step="1" value="6"
-             style="width:100%;accent-color:#2477d4;margin-bottom:14px;cursor:pointer;">
-
-      <div style="background:#eaf5ff;border-radius:15px;padding:14px;text-align:center;">
-        <div style="font-size:12px;color:#40536d;font-weight:700;">Tendrías acumulado:</div>
-        <div id="calcTotalVal" style="font-size:30px;font-weight:900;color:#102b55;margin:2px 0;">S/ 520</div>
-        <div id="calcGoalText" style="font-size:12px;color:#176b43;font-weight:700;">
-          🎯 Suficiente para audífonos buenos o empezar un mini negocio.
+  const html = `
+    <div id="finnyPortadaTools" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:26px;">
+      <div style="background:#fff;border:1px solid #e5edf5;border-radius:22px;padding:22px;box-shadow:0 14px 38px #17365d16;">
+        <div style="color:#2477d4;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;">🧮 SIMULADOR RÁPIDO</div>
+        <h3 style="color:#102b55;font-size:19px;margin:6px 0 12px;">El poder de tu ahorro</h3>
+        <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#20324b;margin-bottom:4px;">
+          <span>Ahorro semanal:</span>
+          <span id="calcWeeklyVal" class="notranslate" style="color:#2477d4;font-weight:900;">S/ 20</span>
+        </label>
+        <input id="calcWeekly" type="range" min="5" max="100" step="5" value="20" style="width:100%;accent-color:#2477d4;margin-bottom:12px;cursor:pointer;">
+        <label style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#20324b;margin-bottom:4px;">
+          <span>Tiempo:</span>
+          <span id="calcMonthsVal" style="color:#2477d4;font-weight:900;">6 meses</span>
+        </label>
+        <input id="calcMonths" type="range" min="1" max="24" step="1" value="6" style="width:100%;accent-color:#2477d4;margin-bottom:14px;cursor:pointer;">
+        <div style="background:#eaf5ff;border-radius:15px;padding:14px;text-align:center;">
+          <div style="font-size:12px;color:#40536d;font-weight:700;">Tendrías acumulado:</div>
+          <div id="calcTotalVal" class="notranslate" style="font-size:30px;font-weight:900;color:#102b55;margin:2px 0;">S/ 520</div>
+          <div id="calcGoalText" style="font-size:12px;color:#176b43;font-weight:700;">🎯 Suficiente para audífonos buenos o empezar un mini negocio.</div>
         </div>
       </div>
-    </div>
 
-    <!-- 2. TARJETA RÁPIDA: MITO O REALIDAD -->
-    <div style="background:#102b55;color:#fff;border-radius:22px;padding:22px;box-shadow:0 14px 38px #17365d16;display:flex;flex-direction:column;justify-content:space-between;">
-      <div>
-        <div style="color:#ffd45c;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;">
-          ⚡ DATO RELÁMPAGO · MITO O REALIDAD
+      <div style="background:#102b55;color:#fff;border-radius:22px;padding:22px;box-shadow:0 14px 38px #17365d16;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <div style="color:#ffd45c;font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;">⚡ DATO RELÁMPAGO · MITO O REALIDAD</div>
+          <p id="mrQuestion" style="font-size:16px;font-weight:800;line-height:1.45;color:#ffffff;margin:12px 0 16px;">"Si guardas dinero en efectivo bajo el colchón durante un año, mantiene exactamente su mismo valor de compra."</p>
         </div>
-        <p id="mrQuestion" style="font-size:16px;font-weight:800;line-height:1.45;color:#ffffff;margin:12px 0 16px;">
-          "Si guardas S/ 1,000 bajo el colchón durante un año, sigues teniendo el mismo poder de compra."
-        </p>
-      </div>
-
-      <div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
-          <button type="button" id="btnRealidad"
-                  style="border:0;border-radius:12px;padding:11px;background:#35b879;color:#fff;font-weight:900;font-size:13px;">
-            🟢 Realidad
-          </button>
-          <button type="button" id="btnMito"
-                  style="border:0;border-radius:12px;padding:11px;background:#ffd45c;color:#102b55;font-weight:900;font-size:13px;">
-            🔴 Mito
-          </button>
+        <div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <button type="button" id="btnRealidad" style="border:0;border-radius:12px;padding:11px;background:#35b879;color:#fff;font-weight:900;font-size:13px;">🟢 Realidad</button>
+            <button type="button" id="btnMito" style="border:0;border-radius:12px;padding:11px;background:#ffd45c;color:#102b55;font-weight:900;font-size:13px;">🔴 Mito</button>
+          </div>
+          <div id="mrFeedback" style="display:none;background:#ffffff1a;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;color:#e6f1ff;margin-bottom:10px;"></div>
+          <button type="button" id="btnNextMr" style="width:100%;border:1px solid #ffffff33;border-radius:10px;padding:8px;background:transparent;color:#a9d4ff;font-size:12px;font-weight:800;">Siguiente dato ↻</button>
         </div>
-
-        <div id="mrFeedback" style="display:none;background:#ffffff1a;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.45;color:#e6f1ff;margin-bottom:10px;"></div>
-
-        <button type="button" id="btnNextMr"
-                style="width:100%;border:1px solid #ffffff33;border-radius:10px;padding:8px;background:transparent;color:#a9d4ff;font-size:12px;font-weight:800;">
-          Siguiente dato ↻
-        </button>
       </div>
     </div>
   `;
 
-  homeSection.insertBefore(wrapper, mascotSlot);
+  mascotSlot.insertAdjacentHTML('beforebegin', html);
 
-  // Lógica de la Mini Calculadora
   const weeklyInput = document.getElementById('calcWeekly');
   const monthsInput = document.getElementById('calcMonths');
 
-  function getActiveSymbol() {
-    const activeBtn = document.querySelector('#languageSelector button.active');
-    const lang = activeBtn ? activeBtn.getAttribute('data-lang') : 'es';
-    return lang === 'en' ? '$' : lang === 'pt' ? 'R$' : 'S/';
+  function getSym() {
+    const btn = document.querySelector('#languageSelector button.active');
+    const lang = btn ? btn.getAttribute('data-lang') : 'es';
+    if (lang === 'en') return String.fromCharCode(36);
+    if (lang === 'pt') return 'R' + String.fromCharCode(36);
+    return 'S/';
   }
 
-  function updateCalculator() {
-    const sym = getActiveSymbol();
-    const weekly = Number(weeklyInput.value);
-    const months = Number(monthsInput.value);
-    const total = Math.round(weekly * 4.33 * months);
+  function updateCalc() {
+    const sym = getSym();
+    const w = Number(weeklyInput.value);
+    const m = Number(monthsInput.value);
+    const total = Math.round(w * 4.33 * m);
 
-    document.getElementById('calcWeeklyVal').textContent = sym + ' ' + weekly;
-    document.getElementById('calcMonthsVal').textContent = months + (months === 1 ? ' mes' : ' meses');
+    document.getElementById('calcWeeklyVal').textContent = sym + ' ' + w;
+    document.getElementById('calcMonthsVal').textContent = m + (m === 1 ? ' mes' : ' meses');
     document.getElementById('calcTotalVal').textContent = sym + ' ' + total.toLocaleString();
 
     let meta = '🎯 Ideal para empezar tu fondo de emergencia.';
     if (total >= 3000) meta = '🚀 ¡Capital suficiente para una laptop o tu propio negocio!';
     else if (total >= 1000) meta = '🚲 Alcanza para una bicicleta o un curso de especialización.';
     else if (total >= 400) meta = '🎧 Suficiente para audífonos buenos o equipar tu estudio.';
-
     document.getElementById('calcGoalText').textContent = meta;
   }
 
-  weeklyInput.addEventListener('input', updateCalculator);
-  monthsInput.addEventListener('input', updateCalculator);
+  weeklyInput.addEventListener('input', updateCalc);
+  monthsInput.addEventListener('input', updateCalc);
 
-  // Lógica de Mito o Realidad
   const datos = [
-    {
-      q: '"Si guardas dinero en efectivo bajo el colchón durante un año, mantiene exactamente su mismo valor de compra."',
-      isReality: false,
-      exp: '¡Mito! Por la inflación, los precios suben y con el mismo billete comprarás menos cosas el próximo año.'
-    },
-    {
-      q: '"Un descuento del 20% con envío caro puede terminar saliendo más costoso que un producto sin descuento con envío gratis."',
-      isReality: true,
-      exp: '¡Realidad! Siempre debes sumar todos los cargos y comparar el precio final antes de pagar.'
-    },
-    {
-      q: '"Si un negocio vende mucho todos los meses, significa automáticamente que tiene dinero disponible en caja."',
-      isReality: false,
-      exp: '¡Mito! Si vendes a crédito y aún no cobras, puedes tener muchas ventas en papel pero cero efectivo para pagar gastos.'
-    },
-    {
-      q: '"Pagar en 12 cuotas pequeñas suele hacer que termines pagando bastante más que el precio al contado."',
-      isReality: true,
-      exp: '¡Realidad! Al multiplicar la cuota por los meses verás el costo total real del financiamiento.'
-    }
+    { q: '"Si guardas dinero en efectivo bajo el colchón durante un año, mantiene exactamente su mismo valor de compra."', ok: false, exp: '¡Mito! Por la inflación, los precios suben y con el mismo billete comprarás menos cosas el próximo año.' },
+    { q: '"Un descuento del 20% con envío caro puede terminar saliendo más costoso que un producto sin descuento con envío gratis."', ok: true, exp: '¡Realidad! Siempre debes sumar todos los cargos y comparar el precio final antes de pagar.' },
+    { q: '"Si un negocio vende mucho todos los meses, significa automáticamente que tiene dinero disponible en caja."', ok: false, exp: '¡Mito! Si vendes a crédito y aún no cobras, puedes tener muchas ventas en papel pero cero efectivo para pagar gastos.' },
+    { q: '"Pagar en 12 cuotas pequeñas suele hacer que termines pagando bastante más que el precio al contado."', ok: true, exp: '¡Realidad! Al multiplicar la cuota por los meses verás el costo total real del financiamiento.' }
   ];
 
-  let mrIndex = 0;
-  const qEl = document.getElementById('mrQuestion');
-  const fbEl = document.getElementById('mrFeedback');
-
-  function answerMr(userSaysReality) {
-    const item = datos[mrIndex];
-    const ok = userSaysReality === item.isReality;
-    fbEl.style.display = 'block';
-    fbEl.innerHTML = (ok ? '<strong>✅ ¡Correcto!</strong> ' : '<strong>💡 ¡Buen intento!</strong> ') + item.exp;
-  }
-
-  document.getElementById('btnRealidad').addEventListener('click', () => answerMr(true));
-  document.getElementById('btnMito').addEventListener('click', () => answerMr(false));
+  let idx = 0;
+  document.getElementById('btnRealidad').addEventListener('click', () => {
+    const fb = document.getElementById('mrFeedback');
+    fb.style.display = 'block';
+    fb.innerHTML = (datos[idx].ok ? '<strong>✅ ¡Correcto!</strong> ' : '<strong>💡 ¡Buen intento!</strong> ') + datos[idx].exp;
+  });
+  document.getElementById('btnMito').addEventListener('click', () => {
+    const fb = document.getElementById('mrFeedback');
+    fb.style.display = 'block';
+    fb.innerHTML = (!datos[idx].ok ? '<strong>✅ ¡Correcto!</strong> ' : '<strong>💡 ¡Buen intento!</strong> ') + datos[idx].exp;
+  });
   document.getElementById('btnNextMr').addEventListener('click', () => {
-    mrIndex = (mrIndex + 1) % datos.length;
-    qEl.textContent = datos[mrIndex].q;
-    fbEl.style.display = 'none';
+    idx = (idx + 1) % datos.length;
+    document.getElementById('mrQuestion').textContent = datos[idx].q;
+    document.getElementById('mrFeedback').style.display = 'none';
   });
 
   document.addEventListener('click', e => {
-    if (e.target.closest('#languageSelector button')) {
-      setTimeout(updateCalculator, 100);
-    }
+    if (e.target.closest('#languageSelector button')) setTimeout(updateCalc, 100);
   });
 
-  updateCalculator();
+  updateCalc();
 })();
 </script>
+
 
 </body>
 </html>
