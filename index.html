@@ -1807,13 +1807,34 @@ if(oldChangeLanguage){
   function applyCurrency() {
     const symbol = currencySymbols[selectedLanguage] || 'S/';
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
     let node;
+
     while ((node = walker.nextNode())) {
       if (!node.nodeValue || !node.nodeValue.trim()) continue;
       if (node.parentElement?.closest('script,style,#languageSelector,#google_translate_element')) continue;
-      const updated = node.nodeValue.replace(/(?:S\/|R\$|\$)\s*(?=\d)/g, symbol + ' ');
-      if (updated !== node.nodeValue) node.nodeValue = updated;
+      if (/(?:S\/|R\$|\$)\s*\d/.test(node.nodeValue)) {
+        nodes.push(node);
+      }
     }
+
+    nodes.forEach(textNode => {
+      const parent = textNode.parentElement;
+      if (!parent) return;
+
+      if (parent.classList.contains('money-tag')) {
+        const nextText = textNode.nodeValue.replace(/(?:S\/|R\$|\$)\s*(?=\d)/g, symbol + ' ');
+        if (textNode.nodeValue !== nextText) textNode.nodeValue = nextText;
+        return;
+      }
+
+      const span = document.createElement('span');
+      span.innerHTML = textNode.nodeValue.replace(
+        /((?:S\/|R\$|\$)\s*\d[\d.,]*)/g,
+        match => `<span class="notranslate money-tag">${match.replace(/(?:S\/|R\$|\$)\s*/, symbol + ' ')}</span>`
+      );
+      parent.replaceChild(span, textNode);
+    });
   }
 
   const originalRenderQuestion = window.renderQuestion;
