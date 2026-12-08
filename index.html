@@ -1974,6 +1974,41 @@ html, body {
   position: static !important;
 }
 </style>
+<script>
+document.addEventListener('click', function(e) {
+  const btn = e.target.closest('#languageSelector button');
+  if (!btn) return;
+  const lang = btn.getAttribute('data-lang');
+  const textos = {
+    es: [
+      ['2.º secundaria', '13–14 años · Mi dinero, mis decisiones'],
+      ['3.º secundaria', '14–15 años · Activa tu idea'],
+      ['4.º secundaria', '15–16 años · Dirige una empresa'],
+      ['5.º secundaria', '16–17 años · Construye tu futuro financiero']
+    ],
+    en: [
+      ['7th grade', '13–14 years old · My money, my decisions'],
+      ['8th grade', '14–15 years old · Activate your idea'],
+      ['9th grade', '15–16 years old · Run a company'],
+      ['10th grade', '16–17 years old · Build your financial future']
+    ],
+    pt: [
+      ['8.º ano do ensino fundamental', '13–14 anos · Meu dinheiro, minhas decisões'],
+      ['9.º ano do ensino fundamental', '14–15 anos · Coloque sua ideia em ação'],
+      ['1.º ano do ensino médio', '15–16 anos · Administre uma empresa'],
+      ['2.º ano do ensino médio', '16–17 anos · Construa seu futuro financeiro']
+    ]
+  };
+  if (!textos[lang]) return;
+  document.querySelectorAll('.grade-card').forEach(function(card, i) {
+    if (!textos[lang][i]) return;
+    const t = card.querySelector('strong');
+    const s = card.querySelector('small');
+    if (t) { t.classList.add('notranslate'); t.textContent = textos[lang][i][0]; }
+    if (s) { s.classList.add('notranslate'); s.textContent = textos[lang][i][1]; }
+  });
+}, true);
+</script>
 
 </body>
 </html>
