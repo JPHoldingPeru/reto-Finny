@@ -1347,5 +1347,258 @@ body{
 
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
+<script>
+/* CORRECCIÓN DE IDIOMAS — RETO FINNY */
+(function(){
+
+  const originalRenderQuestion = window.renderQuestion;
+  const originalRenderScore = window.renderScore;
+  const originalUpdateSaveButton = window.updateSaveButton;
+  const originalShowResults = window.showResults;
+
+  const translations = {
+    es:{
+      mission:'MISIÓN',
+      challenge:'DESAFÍO',
+      answered:'respondidos',
+      points:'puntos',
+      previous:'← Anterior',
+      exit:'Salir',
+      save:'Guardar respuesta',
+      saved:'Respuesta guardada ✓',
+      next:'Siguiente desafío →',
+      results:'Ver mis resultados →',
+      grade:{
+        2:'2.º DE SECUNDARIA',
+        3:'3.º DE SECUNDARIA',
+        4:'4.º DE SECUNDARIA',
+        5:'5.º DE SECUNDARIA'
+      }
+    },
+    en:{
+      mission:'MISSION',
+      challenge:'CHALLENGE',
+      answered:'answered',
+      points:'points',
+      previous:'← Previous',
+      exit:'Exit',
+      save:'Save answer',
+      saved:'Answer saved ✓',
+      next:'Next challenge →',
+      results:'View my results →',
+      grade:{
+        2:'8TH GRADE',
+        3:'9TH GRADE',
+        4:'10TH GRADE',
+        5:'11TH GRADE'
+      }
+    },
+    pt:{
+      mission:'MISSÃO',
+      challenge:'DESAFIO',
+      answered:'respondidos',
+      points:'pontos',
+      previous:'← Anterior',
+      exit:'Sair',
+      save:'Guardar resposta',
+      saved:'Resposta guardada ✓',
+      next:'Próximo desafio →',
+      results:'Ver meus resultados →',
+      grade:{
+        2:'8º ANO DO ENSINO FUNDAMENTAL',
+        3:'9º ANO DO ENSINO FUNDAMENTAL',
+        4:'1º ANO DO ENSINO MÉDIO',
+        5:'2º ANO DO ENSINO MÉDIO'
+      }
+    }
+  };
+
+  function getLanguage(){
+    return document.querySelector('.goog-te-combo')?.value || 'es';
+  }
+
+  function getText(){
+    return translations[getLanguage()] || translations.es;
+  }
+
+  function updateMoney(){
+    const symbols={es:'S/',en:'$',pt:'R$'};
+    const symbol=symbols[getLanguage()] || 'S/';
+
+    const walker=document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+
+    while((node=walker.nextNode())){
+      if(!node.nodeValue || !node.nodeValue.trim()) continue;
+
+      if(node.parentElement?.closest(
+        'script,style,#languageSelector,#google_translate_element'
+      )) continue;
+
+      node.nodeValue=node.nodeValue.replace(
+        /(?:S\/|R\$|\$)\s*(?=\d)/g,
+        symbol+' '
+      );
+    }
+  }
+
+  window.renderScore=function(){
+    if(originalRenderScore) originalRenderScore();
+
+    const t=getText();
+    const answered=document.getElementById('answeredText');
+    const score=document.getElementById('score');
+
+    if(answered){
+      const count=window.answers
+        ? window.answers.filter(Boolean).length : 0;
+
+      answered.textContent=
+        count+' of 6 '+t.answered;
+
+      if(getLanguage()==='es'){
+        answered.textContent=count+' de 6 '+t.answered;
+      }
+      if(getLanguage()==='pt'){
+        answered.textContent=count+' de 6 '+t.answered;
+      }
+    }
+
+    const scorePill=document.querySelector('.score-pill');
+    if(scorePill && score){
+      scorePill.innerHTML=
+        '⭐ <span id="score">'+score.textContent+'</span> '+t.points;
+    }
+  };
+
+  window.renderQuestion=function(){
+    if(originalRenderQuestion) originalRenderQuestion();
+
+    const t=getText();
+    const lang=getLanguage();
+    const grade=window.currentGrade;
+    const question=window.currentQuestion;
+
+    const kicker=document.getElementById('qKicker');
+    const progress=document.getElementById('progressText');
+    const gradeLabel=document.getElementById('gradeLabel');
+    const next=document.getElementById('nextBtn');
+    const previous=document.getElementById('prevBtn');
+    const save=document.getElementById('saveBtn');
+
+    if(kicker){
+      kicker.textContent=t.mission+' '+(question+1)+' OF 6';
+      if(lang==='es') kicker.textContent=t.mission+' '+(question+1)+' DE 6';
+      if(lang==='pt') kicker.textContent=t.mission+' '+(question+1)+' DE 6';
+    }
+
+    if(progress){
+      progress.textContent=t.challenge+' '+(question+1)+' OF 6';
+      if(lang==='es') progress.textContent=t.challenge+' '+(question+1)+' DE 6';
+      if(lang==='pt') progress.textContent=t.challenge+' '+(question+1)+' DE 6';
+    }
+
+    if(gradeLabel && window.missions){
+      const title=missions[grade].title.toUpperCase();
+      gradeLabel.textContent=t.grade[grade]+' · '+title;
+    }
+
+    if(previous) previous.textContent=t.previous;
+
+    if(next){
+      next.textContent=question===5 ? t.results : t.next;
+    }
+
+    if(save){
+      const saved=window.answers?.[question];
+      save.textContent=saved ? t.saved : t.save;
+    }
+
+    updateMoney();
+  };
+
+  window.updateSaveButton=function(){
+    if(originalUpdateSaveButton) originalUpdateSaveButton();
+
+    const save=document.getElementById('saveBtn');
+    if(!save) return;
+
+    const t=getText();
+    const saved=window.answers?.[window.currentQuestion];
+
+    save.textContent=saved ? t.saved : t.save;
+  };
+
+  window.showResults=function(){
+    if(originalShowResults) originalShowResults();
+
+    const lang=getLanguage();
+
+    const labels={
+      es:{
+        completed:'MISIÓN COMPLETADA',
+        route:'Tu recorrido',
+        badge:'INSIGNIA: ',
+        replay:'Volver a jugar ↻',
+        choose:'Elegir otro grado'
+      },
+      en:{
+        completed:'MISSION COMPLETED',
+        route:'Your journey',
+        badge:'BADGE: ',
+        replay:'Play again ↻',
+        choose:'Choose another grade'
+      },
+      pt:{
+        completed:'MISSÃO CONCLUÍDA',
+        route:'Seu percurso',
+        badge:'INSÍGNIA: ',
+        replay:'Jogar novamente ↻',
+        choose:'Escolher outro ano'
+      }
+    };
+
+    const t=labels[lang] || labels.es;
+
+    document.querySelector('.result-label').textContent=t.completed;
+    document.querySelector('.review h3').textContent=t.route;
+
+    const badge=document.getElementById('badgeName');
+    if(badge && window.missions){
+      badge.textContent=t.badge+missions[currentGrade].badge;
+    }
+
+    const buttons=document.querySelectorAll('.result-actions button');
+    if(buttons[0]) buttons[0].textContent=t.replay;
+    if(buttons[1]) buttons[1].textContent=t.choose;
+
+    updateMoney();
+  };
+
+  const oldChangeLanguage=window.changeLanguage;
+
+  if(oldChangeLanguage){
+    window.changeLanguage=function(language){
+      oldChangeLanguage(language);
+
+      setTimeout(()=>{
+        if(document.getElementById('game')?.classList.contains('active')){
+          window.renderQuestion();
+        }
+        window.renderScore();
+        updateMoney();
+      },1800);
+    };
+  }
+
+})();
+</script>
+</body>
+</html>
+
 </body>
 </html>
