@@ -755,19 +755,35 @@ function renderScore(){
   $("answeredText").textContent=answers.filter(Boolean).length+" de 6 respondidos";
 }
 
+
 function renderQuestion(){
   const q=missions[currentGrade].questions[currentQuestion];
   const saved=answers[currentQuestion];
 
   selectedIndex=saved?saved.index:null;
 
+  const lang=document.querySelector('.goog-te-combo')?.value || 'es';
+
+  const currency={
+    es:{symbol:'S/',name:'soles'},
+    en:{symbol:'$',name:'dollars'},
+    pt:{symbol:'R$',name:'reais'}
+  }[lang] || {symbol:'S/',name:'soles'};
+
+  function localizeMoney(text){
+    return String(text)
+      .replace(/S\/\s*/gi,currency.symbol+' ')
+      .replace(/\bsoles\b/gi,currency.name)
+      .replace(/\bsol\b/gi,currency.name);
+  }
+
   $("gradeLabel").textContent=currentGrade+".º SECUNDARIA · "+missions[currentGrade].title.toUpperCase();
   $("qKicker").textContent="MISIÓN "+(currentQuestion+1)+" DE 6";
   $("progressText").textContent="DESAFÍO "+(currentQuestion+1)+" DE 6";
   $("progress").style.width=((currentQuestion+1)/6*100)+"%";
-  $("qTitle").textContent=q.title;
-  $("qDesc").textContent=q.desc;
-  $("photoCaption").textContent=q.caption;
+  $("qTitle").textContent=localizeMoney(q.title);
+  $("qDesc").textContent=localizeMoney(q.desc);
+  $("photoCaption").textContent=localizeMoney(q.caption);
 
   const photo=$("questionPhoto");
   $("photoFallback").style.display="none";
@@ -779,11 +795,12 @@ function renderQuestion(){
     $("photoFallback").style.display="grid";
   };
 
-  const photoIndex = (currentGrade - 2) * 6 + currentQuestion; photo.src = challengePhotos[photoIndex];
+  const photoIndex=(currentGrade-2)*6+currentQuestion;
+  photo.src=challengePhotos[photoIndex];
 
   $("visual").innerHTML=q.visual.map((v,i)=>`
     <div class="visual-item" style="animation-delay:${i*.07}s">
-      <span>${v[0]}</span><b>${v[1]}</b>
+      <span>${v[0]}</span><b>${localizeMoney(v[1])}</b>
     </div>
   `).join("");
 
@@ -796,7 +813,7 @@ function renderQuestion(){
       <button class="option ${selectedIndex===i?"selected":""}" type="button"
         aria-pressed="${selectedIndex===i}" onclick="selectOption(${i})">
         <span class="option-icon">${o[1]}</span>
-        <span><strong>${String.fromCharCode(65+i)}. ${o[0]}</strong></span>
+        <span><strong>${String.fromCharCode(65+i)}. ${localizeMoney(o[0])}</strong></span>
       </button>
     `;
   }).join("");
@@ -805,6 +822,7 @@ function renderQuestion(){
 
   if(saved){
     showFeedback(saved);
+    feedback.textContent=localizeMoney(feedback.textContent);
   }else{
     feedback.className="feedback";
     feedback.textContent="";
@@ -820,7 +838,6 @@ function renderQuestion(){
   renderScore();
 }
 
-/* Al cambiar una respuesta guardada, obliga a guardar la nueva elección */
 function selectOption(index){
   selectedIndex=index;
 
