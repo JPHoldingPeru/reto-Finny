@@ -351,22 +351,45 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
 /* =====================================================
    FOTOGRAFÍAS DE LOS DESAFÍOS
 ===================================================== */
-const photos={
-  school:"https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85",
-  friends:"https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=85",
-  teamwork:"https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85",
-  learning:"https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1000&q=85",
-  business:"https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1000&q=85",
-  planning:"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=85",
-  finance:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=85",
-  idea:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85",
-  customers:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=85",
-  products:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=85",
-  market:"https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85",
-  meeting:"https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1000&q=85",
-  entrepreneur:"https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=85"
-};
+/* =====================================================
+   24 FOTOGRAFÍAS REALES PARA LOS DESAFÍOS
+   6 por grado. Todas con URL diferente.
+   Fuentes: Pexels
+===================================================== */
 
+const challengePhotos = [
+  // 2.º SECUNDARIA
+  "https://images.pexels.com/photos/5306450/pexels-photo-5306450.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/5212658/pexels-photo-5212658.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/8457292/pexels-photo-8457292.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/17785025/pexels-photo-17785025.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/6238017/pexels-photo-6238017.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/32587864/pexels-photo-32587864.jpeg?auto=compress&cs=tinysrgb&w=1000",
+
+  // 3.º SECUNDARIA
+  "https://images.pexels.com/photos/6146997/pexels-photo-6146997.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/5306459/pexels-photo-5306459.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/5553660/pexels-photo-5553660.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/5538334/pexels-photo-5538334.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/6214558/pexels-photo-6214558.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/6147065/pexels-photo-6147065.jpeg?auto=compress&cs=tinysrgb&w=1000",
+
+  // 4.º SECUNDARIA
+  "https://images.pexels.com/photos/8199194/pexels-photo-8199194.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/34526426/pexels-photo-34526426.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/8499596/pexels-photo-8499596.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/8456133/pexels-photo-8456133.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/17114440/pexels-photo-17114440.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/7395453/pexels-photo-7395453.jpeg?auto=compress&cs=tinysrgb&w=1000",
+
+  // 5.º SECUNDARIA
+  "https://images.pexels.com/photos/5553958/pexels-photo-5553958.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/12373431/pexels-photo-12373431.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/7396509/pexels-photo-7396509.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/19623248/pexels-photo-19623248.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/8499540/pexels-photo-8499540.jpeg?auto=compress&cs=tinysrgb&w=1000",
+  "https://images.pexels.com/photos/8419249/pexels-photo-8419249.jpeg?auto=compress&cs=tinysrgb&w=1000"
+];
 /* =====================================================
    MISIONES: 6 DESAFÍOS POR CADA GRADO
    Formato: [texto, icono, explicación, puntos]
@@ -756,7 +779,7 @@ function renderQuestion(){
     $("photoFallback").style.display="grid";
   };
 
-  photo.src=photos[q.photo]||photos.school;
+  const photoIndex = (currentGrade - 2) * 6 + currentQuestion; photo.src = challengePhotos[photoIndex];
 
   $("visual").innerHTML=q.visual.map((v,i)=>`
     <div class="visual-item" style="animation-delay:${i*.07}s">
