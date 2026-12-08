@@ -1878,11 +1878,47 @@ if(oldChangeLanguage){
     }, 800);
   };
 
-  window.changeLanguage = function(language) {
+    window.changeLanguage = function(language) {
     if (!['es', 'en', 'pt'].includes(language)) return;
     selectedLanguage = language;
     updateLanguageButtons();
-    updateGradeCards(language);
+
+    const gradesData = {
+      es: {
+        2: ['2.º secundaria', '13–14 años · Mi dinero, mis decisiones'],
+        3: ['3.º secundaria', '14–15 años · Activa tu idea'],
+        4: ['4.º secundaria', '15–16 años · Dirige una empresa'],
+        5: ['5.º secundaria', '16–17 años · Construye tu futuro financiero']
+      },
+      en: {
+        2: ['7th grade', '13–14 years old · My money, my decisions'],
+        3: ['8th grade', '14–15 years old · Activate your idea'],
+        4: ['9th grade', '15–16 years old · Run a company'],
+        5: ['10th grade', '16–17 years old · Build your financial future']
+      },
+      pt: {
+        2: ['8.º ano do ensino fundamental', '13–14 anos · Meu dinheiro, minhas decisões'],
+        3: ['9.º ano do ensino fundamental', '14–15 anos · Coloque sua ideia em ação'],
+        4: ['1.º ano do ensino médio', '15–16 anos · Administre uma empresa'],
+        5: ['2.º ano do ensino médio', '16–17 anos · Construa seu futuro financeiro']
+      }
+    };
+
+    [2, 3, 4, 5].forEach(g => {
+      const btn = document.querySelector(`.grade-card[onclick="startGame(${g})"]`);
+      if (btn && gradesData[language][g]) {
+        const strong = btn.querySelector('strong');
+        const small = btn.querySelector('small');
+        if (strong) {
+          strong.classList.add('notranslate');
+          strong.textContent = gradesData[language][g][0];
+        }
+        if (small) {
+          small.classList.add('notranslate');
+          small.textContent = gradesData[language][g][1];
+        }
+      }
+    });
 
     if (document.getElementById('game')?.classList.contains('active')) {
       window.renderQuestion();
@@ -1893,10 +1929,7 @@ if(oldChangeLanguage){
       if (!combo) return false;
       combo.value = language;
       combo.dispatchEvent(new Event('change'));
-      setTimeout(() => {
-        updateGradeCards(language);
-        applyCurrency();
-      }, 1000);
+      setTimeout(applyCurrency, 1000);
       return true;
     }
 
@@ -1908,6 +1941,7 @@ if(oldChangeLanguage){
       }, 400);
     }
   };
+
   window.addEventListener('load', () => {
     updateLanguageButtons();
     updateGradeCards('es');
