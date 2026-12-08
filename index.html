@@ -777,7 +777,30 @@ function renderQuestion(){
       .replace(/\bsol\b/gi,currency.name);
   }
 
-  $("gradeLabel").textContent=currentGrade+".º SECUNDARIA · "+missions[currentGrade].title.toUpperCase();
+const gradeNames={
+  es:{
+    2:"2.º DE SECUNDARIA",
+    3:"3.º DE SECUNDARIA",
+    4:"4.º DE SECUNDARIA",
+    5:"5.º DE SECUNDARIA"
+  },
+  en:{
+    2:"8TH GRADE",
+    3:"9TH GRADE",
+    4:"10TH GRADE",
+    5:"11TH GRADE"
+  },
+  pt:{
+    2:"8º ANO DO ENSINO FUNDAMENTAL",
+    3:"9º ANO DO ENSINO FUNDAMENTAL",
+    4:"1º ANO DO ENSINO MÉDIO",
+    5:"2º ANO DO ENSINO MÉDIO"
+  }
+};
+
+$("gradeLabel").textContent=
+  gradeNames[lang][currentGrade]+" · "+
+  missions[currentGrade].title.toUpperCase();
   $("qKicker").textContent="MISIÓN "+(currentQuestion+1)+" DE 6";
   $("progressText").textContent="DESAFÍO "+(currentQuestion+1)+" DE 6";
   $("progress").style.width=((currentQuestion+1)/6*100)+"%";
