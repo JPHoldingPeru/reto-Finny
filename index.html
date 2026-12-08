@@ -2011,44 +2011,28 @@ document.addEventListener('click', function(e) {
 </script>
 <script>
 (function() {
-  const nuevasFotos = {
-    // 2.º secundaria (6 fotos de ahorro, compras y jóvenes)
-    2: [
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com"
-    ],
-    // 3.º secundaria (6 fotos de planificación, tecnología y consumo)
-    3: [
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com"
-    ],
-    // 4.º secundaria (6 fotos de negocios, finanzas y análisis)
-    4: [
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com"
-    ],
-    // 5.º secundaria (6 fotos de emprendimiento, autos, estudios y futuro)
-    5: [
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com",
-      "https://pexels.com"
-    ]
-  };
+  const ids = [
+    // 2.º secundaria
+    "5306450", "5212658", "8457292", "17785025", "6238017", "32587864",
+    // 3.º secundaria
+    "6146997", "5306459", "5553660", "5538334", "6214558", "6147065",
+    // 4.º secundaria
+    "8199194", "34526426", "8499596", "8456133", "17114440", "7395453",
+    // 5.º secundaria
+    "5553958", "12373431", "7396509", "19623248", "8499540", "8419249"
+  ];
+
+  const base = "https://images." + "https://pexels.com";
+  const params = "?auto=compress&cs=tinysrgb&w=1000";
+
+  if (typeof challengePhotos !== 'undefined') {
+    challengePhotos.splice(0, challengePhotos.length,
+      ...ids.map(id => base + id + "/pexels-photo-" + id + ".jpeg" + params)
+    );
+  }
+})();
+</script>
+
 
   if (typeof challengePhotos !== 'undefined') {
     challengePhotos.splice(0, challengePhotos.length,
