@@ -159,6 +159,23 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}
 }
+  #languageSelector{
+  position:fixed;top:12px;right:12px;z-index:999999;
+  display:flex;gap:5px;padding:5px;background:white;
+  border:1px solid #dceafa;border-radius:30px;box-shadow:0 3px 12px #102b5525;
+}
+#languageSelector button{
+  border:0;border-radius:20px;padding:8px 11px;
+  background:#eaf5ff;color:#102b55;font-weight:bold;cursor:pointer;
+}
+#languageSelector button.active{background:#102b55;color:white}
+#google_translate_element{
+  position:fixed!important;left:-10000px!important;top:0!important;
+  width:1px!important;height:1px!important;overflow:hidden!important;
+}
+.goog-te-banner-frame,.goog-te-balloon-frame,#goog-gt-tt{display:none!important}
+body{top:0!important}
+
 </style>
 </head>
 
@@ -1718,5 +1735,160 @@ if(oldChangeLanguage){
 
 })();
 </script>
+<div id="languageSelector" class="notranslate" aria-label="Seleccionar idioma">
+  <button type="button" data-lang="es" class="active" onclick="changeLanguage('es')">ES</button>
+  <button type="button" data-lang="en" onclick="changeLanguage('en')">EN</button>
+  <button type="button" data-lang="pt" onclick="changeLanguage('pt')">PT</button>
+</div>
+
+<div id="google_translate_element"></div>
+
+<script>
+(function(){
+  let selectedLanguage = 'es';
+  let currencyTimer = null;
+
+  const currencySymbols = { es: 'S/', en: '$', pt: 'R$' };
+
+  const cardTexts = {
+    es: [
+      ['2.º secundaria', '13–14 años · Mi dinero, mis decisiones'],
+      ['3.º secundaria', '14–15 años · Activa tu idea'],
+      ['4.º secundaria', '15–16 años · Dirige una empresa'],
+      ['5.º secundaria', '16–17 años · Construye tu futuro financiero']
+    ],
+    en: [
+      ['7th grade', '13–14 years old · My money, my decisions'],
+      ['8th grade', '14–15 years old · Activate your idea'],
+      ['9th grade', '15–16 years old · Run a company'],
+      ['10th grade', '16–17 years old · Build your financial future']
+    ],
+    pt: [
+      ['8.º ano do ensino fundamental', '13–14 anos · Meu dinheiro, minhas decisões'],
+      ['9.º ano do ensino fundamental', '14–15 anos · Coloque sua ideia em ação'],
+      ['1.º ano do ensino médio', '15–16 anos · Administre uma empresa'],
+      ['2.º ano do ensino médio', '16–17 anos · Construa seu futuro financeiro']
+    ]
+  };
+
+  const gradeLabels = {
+    es: { 2: '2.º DE SECUNDARIA', 3: '3.º DE SECUNDARIA', 4: '4.º DE SECUNDARIA', 5: '5.º DE SECUNDARIA' },
+    en: { 2: '7TH GRADE', 3: '8TH GRADE', 4: '9TH GRADE', 5: '10TH GRADE' },
+    pt: { 2: '8.º ANO DO ENSINO FUNDAMENTAL', 3: '9.º ANO DO ENSINO FUNDAMENTAL', 4: '1.º ANO DO ENSINO MÉDIO', 5: '2.º ANO DO ENSINO MÉDIO' }
+  };
+
+  const labelEl = document.getElementById('gradeLabel');
+  if (labelEl) labelEl.classList.add('notranslate');
+
+  function updateGradeCards(lang) {
+    const cards = document.querySelectorAll('.grade-card');
+    const list = cardTexts[lang] || cardTexts.es;
+    cards.forEach((card, i) => {
+      if (!list[i]) return;
+      const title = card.querySelector('strong');
+      const desc = card.querySelector('small');
+      if (title) {
+        title.classList.add('notranslate');
+        title.textContent = list[i][0];
+      }
+      if (desc) {
+        desc.classList.add('notranslate');
+        desc.textContent = list[i][1];
+      }
+    });
+  }
+
+  function updateLanguageButtons() {
+    document.querySelectorAll('#languageSelector button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === selectedLanguage);
+    });
+  }
+
+  function applyCurrency() {
+    const symbol = currencySymbols[selectedLanguage] || 'S/';
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !node.nodeValue.trim()) continue;
+      if (node.parentElement?.closest('script,style,#languageSelector,#google_translate_element')) continue;
+      const updated = node.nodeValue.replace(/(?:S\/|R\$|\$)\s*(?=\d)/g, symbol + ' ');
+      if (updated !== node.nodeValue) node.nodeValue = updated;
+    }
+  }
+
+  const originalRenderQuestion = window.renderQuestion;
+  window.renderQuestion = function() {
+    if (originalRenderQuestion) originalRenderQuestion();
+    const label = document.getElementById('gradeLabel');
+    if (label && window.missions && gradeLabels[selectedLanguage]) {
+      label.textContent = gradeLabels[selectedLanguage][currentGrade] + ' · ' + missions[currentGrade].title.toUpperCase();
+    }
+    applyCurrency();
+  };
+
+  window.googleTranslateElementInit = function() {
+    new google.translate.TranslateElement({
+      pageLanguage: 'es',
+      includedLanguages: 'es,en,pt',
+      autoDisplay: false
+    }, 'google_translate_element');
+
+    setTimeout(() => {
+      const combo = document.querySelector('.goog-te-combo');
+      if (combo && selectedLanguage !== 'es') {
+        combo.value = selectedLanguage;
+        combo.dispatchEvent(new Event('change'));
+      }
+      updateLanguageButtons();
+      updateGradeCards(selectedLanguage);
+    }, 800);
+  };
+
+  window.changeLanguage = function(language) {
+    if (!['es', 'en', 'pt'].includes(language)) return;
+    selectedLanguage = language;
+    updateLanguageButtons();
+    updateGradeCards(language);
+
+    if (document.getElementById('game')?.classList.contains('active')) {
+      window.renderQuestion();
+    }
+
+    function triggerTranslate() {
+      const combo = document.querySelector('.goog-te-combo');
+      if (!combo) return false;
+      combo.value = language;
+      combo.dispatchEvent(new Event('change'));
+      setTimeout(() => {
+        updateGradeCards(language);
+        applyCurrency();
+      }, 1000);
+      return true;
+    }
+
+    if (!triggerTranslate()) {
+      let attempts = 0;
+      const retry = setInterval(() => {
+        attempts++;
+        if (triggerTranslate() || attempts >= 15) clearInterval(retry);
+      }, 400);
+    }
+  };
+
+  const observer = new MutationObserver(() => {
+    clearTimeout(currencyTimer);
+    currencyTimer = setTimeout(applyCurrency, 350);
+  });
+
+  window.addEventListener('load', () => {
+    updateLanguageButtons();
+    updateGradeCards('es');
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  });
+})();
+</script>
+
+<script src="https://google.com"></script>
+
 </body>
 </html>
