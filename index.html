@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -173,7 +172,7 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
       alt="NexFin Academy">
   </div>
   <div class="top-actions">
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 Activar música</button>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-pressed="false">🎵 Activar música</button>
     <div class="top-tag">🎯 RETO FINNY</div>
   </div>
 </header>
@@ -670,7 +669,7 @@ const missions={
   ]
 }
 
-}; // CIERRE CORRECTO DEL OBJETO MISSIONS
+}; // CIERRE DEL OBJETO MISSIONS
 
 /* =====================================================
    LÓGICA DEL JUEGO
@@ -689,16 +688,35 @@ function showScreen(id){
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function goHome(){showScreen("home")}
+function goHome(){
+  showScreen("home");
+}
+
+/* Mezcla justa: evita el sesgo del método sort con Math.random */
+function shuffleArray(array){
+  const result=[...array];
+
+  for(let i=result.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+
+  return result;
+}
 
 function startGame(grade){
+  if(!missions[grade]){
+    alert("No se encontró la misión seleccionada.");
+    return;
+  }
+
   currentGrade=grade;
   currentQuestion=0;
   answers=Array(6).fill(null);
+  selectedIndex=null;
 
-  // Mezcla las alternativas de cada pregunta al iniciar una misión.
   optionOrders=missions[grade].questions.map(()=>{
-    return [0,1,2].sort(()=>Math.random()-0.5);
+    return shuffleArray([0,1,2]);
   });
 
   showScreen("game");
@@ -717,6 +735,7 @@ function renderScore(){
 function renderQuestion(){
   const q=missions[currentGrade].questions[currentQuestion];
   const saved=answers[currentQuestion];
+
   selectedIndex=saved?saved.index:null;
 
   $("gradeLabel").textContent=currentGrade+".º SECUNDARIA · "+missions[currentGrade].title.toUpperCase();
@@ -731,10 +750,12 @@ function renderQuestion(){
   $("photoFallback").style.display="none";
   photo.style.display="block";
   photo.alt=q.caption;
+
   photo.onerror=()=>{
     photo.style.display="none";
     $("photoFallback").style.display="grid";
   };
+
   photo.src=photos[q.photo]||photos.school;
 
   $("visual").innerHTML=q.visual.map((v,i)=>`
@@ -747,6 +768,7 @@ function renderQuestion(){
 
   $("options").innerHTML=order.map((originalIndex,i)=>{
     const o=q.options[originalIndex];
+
     return `
       <button class="option ${selectedIndex===i?"selected":""}" type="button"
         aria-pressed="${selectedIndex===i}" onclick="selectOption(${i})">
@@ -757,6 +779,7 @@ function renderQuestion(){
   }).join("");
 
   const feedback=$("feedback");
+
   if(saved){
     showFeedback(saved);
   }else{
@@ -766,31 +789,54 @@ function renderQuestion(){
 
   $("prevBtn").disabled=currentQuestion===0;
   $("nextBtn").disabled=!saved;
-  $("nextBtn").textContent=currentQuestion===5?"Ver mis resultados →":"Siguiente desafío →";
+  $("nextBtn").textContent=currentQuestion===5
+    ?"Ver mis resultados →"
+    :"Siguiente desafío →";
+
   updateSaveButton();
   renderScore();
 }
 
+/* Al cambiar una respuesta guardada, obliga a guardar la nueva elección */
 function selectOption(index){
   selectedIndex=index;
+
   document.querySelectorAll(".option").forEach((button,i)=>{
     button.classList.toggle("selected",i===index);
     button.setAttribute("aria-pressed",i===index?"true":"false");
   });
+
+  const saved=answers[currentQuestion];
+
+  if(saved && saved.index!==selectedIndex){
+    $("feedback").className="feedback";
+    $("feedback").textContent="";
+    $("nextBtn").disabled=true;
+  }
+
   updateSaveButton();
 }
 
 function updateSaveButton(){
   const saved=answers[currentQuestion];
   const same=saved&&saved.index===selectedIndex;
+
   $("saveBtn").disabled=selectedIndex===null||same;
-  $("saveBtn").textContent=same?"Respuesta guardada ✓":"Guardar respuesta";
+  $("saveBtn").textContent=same
+    ?"Respuesta guardada ✓"
+    :"Guardar respuesta";
 }
 
 function showFeedback(answer){
   const feedback=$("feedback");
+
   const style=answer.points===15?"good":answer.points===8?"mid":"low";
-  const heading=answer.points===15?"¡Muy bien!":answer.points===8?"¡Vas por buen camino!":"¡Sigue aprendiendo!";
+  const heading=answer.points===15
+    ?"¡Muy bien!"
+    :answer.points===8
+    ?"¡Vas por buen camino!"
+    :"¡Sigue aprendiendo!";
+
   feedback.className="feedback show "+style;
   feedback.innerHTML="<strong>"+heading+"</strong> "+answer.feedback+
     "<br><strong>+"+answer.points+" puntos</strong>";
@@ -812,12 +858,14 @@ function saveAnswer(){
 
   showFeedback(answers[currentQuestion]);
   renderScore();
+
   $("nextBtn").disabled=false;
   updateSaveButton();
 }
 
 function previousQuestion(){
   if(currentQuestion<=0)return;
+
   currentQuestion--;
   renderQuestion();
 }
@@ -849,8 +897,11 @@ function showResults(){
   $("medal").textContent=mission.medal;
   $("badgeName").textContent="INSIGNIA: "+mission.badge;
 
-  $("resultTitle").textContent=final>=80?"¡Excelente trabajo!":
-    final>=60?"¡Buen avance!":"¡Cada reto te enseña algo!";
+  $("resultTitle").textContent=final>=80
+    ?"¡Excelente trabajo!"
+    :final>=60
+    ?"¡Buen avance!"
+    :"¡Cada reto te enseña algo!";
 
   $("resultMessage").textContent=final>=80
     ?"Has demostrado un buen criterio para tomar decisiones. Sigue aplicando lo aprendido en tu vida diaria."
@@ -886,9 +937,9 @@ function toggleFinnyMessage(index){
 }
 
 /* =====================================================
-   MÚSICA INSTRUMENTAL SUAVE GENERADA EN LA PÁGINA
-   No requiere archivos externos ni servicios de audio.
-   El estudiante debe activarla con un clic.
+   MÚSICA INSTRUMENTAL DINÁMICA
+   Generada en el navegador. No usa archivos externos.
+   Se activa únicamente cuando el estudiante pulsa el botón.
 ===================================================== */
 let audioContext=null;
 let musicEnabled=false;
@@ -897,17 +948,21 @@ let musicStep=0;
 let masterGain=null;
 
 const melody=[
-  261.63,329.63,392.00,329.63,
-  293.66,349.23,440.00,349.23,
-  261.63,329.63,392.00,493.88,
-  440.00,392.00,329.63,293.66
+  261.63,329.63,392.00,523.25,
+  440.00,392.00,329.63,293.66,
+  261.63,329.63,392.00,440.00,
+  523.25,440.00,392.00,329.63,
+  293.66,349.23,440.00,587.33,
+  523.25,440.00,349.23,329.63
 ];
 
 const chords=[
   [130.81,164.81,196.00],
   [146.83,174.61,220.00],
+  [110.00,138.59,164.81],
   [130.81,164.81,196.00],
-  [110.00,138.59,164.81]
+  [146.83,174.61,220.00],
+  [130.81,164.81,196.00]
 ];
 
 function playNote(frequency,duration,volume,type="sine",delay=0){
@@ -921,13 +976,14 @@ function playNote(frequency,duration,volume,type="sine",delay=0){
   oscillator.frequency.setValueAtTime(frequency,start);
 
   gain.gain.setValueAtTime(0.0001,start);
-  gain.gain.exponentialRampToValueAtTime(volume,start+0.08);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.035);
   gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
 
   oscillator.connect(gain);
   gain.connect(masterGain);
+
   oscillator.start(start);
-  oscillator.stop(start+duration+0.05);
+  oscillator.stop(start+duration+0.04);
 }
 
 function playMusicStep(){
@@ -936,13 +992,24 @@ function playMusicStep(){
   const note=melody[musicStep%melody.length];
   const chord=chords[Math.floor(musicStep/4)%chords.length];
 
-  playNote(note,1.25,0.035,"sine");
-  playNote(note*2,0.65,0.012,"sine",0.12);
+  // Melodía principal
+  playNote(note,0.62,0.075,"sine");
 
+  // Nota armónica más aguda
+  playNote(note*2,0.34,0.018,"sine",0.08);
+
+  // Bajo y acompañamiento armónico
   if(musicStep%4===0){
     chord.forEach((frequency,index)=>{
-      playNote(frequency,2.8,0.009,"triangle",index*0.04);
+      playNote(frequency,1.55,0.018,"triangle",index*0.045);
     });
+
+    playNote(chord[0]/2,1.2,0.025,"sine",0.02);
+  }
+
+  // Pequeño acento musical
+  if(musicStep%8===6){
+    playNote(note*1.5,0.24,0.018,"sine",0.12);
   }
 
   musicStep++;
@@ -960,21 +1027,30 @@ async function startFinnyMusic(){
     if(!audioContext){
       audioContext=new AudioContextClass();
       masterGain=audioContext.createGain();
-      masterGain.gain.value=0.55;
+      masterGain.gain.value=0.72;
       masterGain.connect(audioContext.destination);
     }
 
     await audioContext.resume();
 
     musicEnabled=true;
-    if(musicTimer)clearInterval(musicTimer);
+
+    if(musicTimer){
+      clearInterval(musicTimer);
+      musicTimer=null;
+    }
 
     musicStep=0;
     playMusicStep();
-    musicTimer=setInterval(playMusicStep,1250);
+
+    // Ritmo más ágil y continuo
+    musicTimer=setInterval(playMusicStep,760);
+
     updateMusicButton();
 
   }catch(error){
+    musicEnabled=false;
+    updateMusicButton();
     alert("No se pudo activar el sonido. Intenta nuevamente.");
   }
 }
@@ -985,6 +1061,18 @@ function stopFinnyMusic(){
   if(musicTimer){
     clearInterval(musicTimer);
     musicTimer=null;
+  }
+
+  if(masterGain&&audioContext){
+    const now=audioContext.currentTime;
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setTargetAtTime(0.0001,now,0.08);
+
+    setTimeout(()=>{
+      if(!musicEnabled&&masterGain&&audioContext){
+        masterGain.gain.setValueAtTime(0.72,audioContext.currentTime);
+      }
+    },350);
   }
 
   updateMusicButton();
@@ -1005,7 +1093,15 @@ function updateMusicButton(){
   button.textContent=musicEnabled
     ?"🔇 Silenciar música"
     :"🎵 Activar música";
+
+  button.setAttribute("aria-pressed",musicEnabled?"true":"false");
 }
+
+/* =====================================================
+   INICIO
+===================================================== */
+renderScore();
+updateMusicButton();
 </script>
 </body>
 </html>
