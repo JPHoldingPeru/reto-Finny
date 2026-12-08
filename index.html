@@ -1289,5 +1289,44 @@ window.addEventListener('load',()=>{
 })();
 </script>
 </script>
+  <script>
+(function(){
+
+  function fixVisualCurrency(){
+    const lang=document.querySelector('.goog-te-combo')?.value || 'es';
+
+    const symbols={
+      es:'S/',
+      en:'$',
+      pt:'R$'
+    };
+
+    const symbol=symbols[lang] || 'S/';
+
+    document.querySelectorAll('#visual .visual-item b').forEach(el=>{
+      el.textContent=el.textContent.replace(
+        /^\s*(S\/|R\$|\$)\s*/i,
+        symbol+' '
+      );
+    });
+  }
+
+  const observer=new MutationObserver(fixVisualCurrency);
+
+  observer.observe(document.body,{
+    childList:true,
+    subtree:true,
+    characterData:true
+  });
+
+  document.addEventListener('click',()=>{
+    setTimeout(fixVisualCurrency,500);
+    setTimeout(fixVisualCurrency,1500);
+  });
+
+  setInterval(fixVisualCurrency,1000);
+
+})();
+</script>
 </body>
 </html>
