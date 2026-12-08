@@ -226,20 +226,38 @@ h1{font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-2px;margin:12
   <span class="go">↗</span>
 </button>
 
-<script>
-function updateGradeCardLanguage(lang){
-  document.querySelectorAll('.grade-card [data-es]').forEach(el=>{
-    el.textContent=el.dataset[lang] || el.dataset.es;
-  });
-}
 
-document.querySelectorAll('#languageSelector button').forEach(button=>{
-  button.addEventListener('click',()=>{
-    const lang=button.dataset.lang || button.textContent.trim().toLowerCase();
+<script>
+(function(){
+
+  function updateGradeCardLanguage(lang){
+    document.querySelectorAll('.grade-card [data-es]').forEach(el=>{
+      el.textContent=el.getAttribute('data-'+lang) ||
+                     el.getAttribute('data-es');
+    });
+  }
+
+  const previousChangeLanguage=window.changeLanguage;
+
+  window.changeLanguage=function(lang){
+    if(typeof previousChangeLanguage==='function'){
+      previousChangeLanguage(lang);
+    }
+
+    updateGradeCardLanguage(lang);
+
+    setTimeout(()=>updateGradeCardLanguage(lang),500);
     setTimeout(()=>updateGradeCardLanguage(lang),1500);
+    setTimeout(()=>updateGradeCardLanguage(lang),3000);
+  };
+
+  window.addEventListener('load',()=>{
+    updateGradeCardLanguage('es');
   });
-});
+
+})();
 </script>
+
 
   </div>
 
