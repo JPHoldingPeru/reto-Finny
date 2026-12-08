@@ -1224,6 +1224,8 @@ window.addEventListener('load',()=>{
 </script>
   <script>
 (function(){
+  <script>
+(function(){
   const currencySymbols = {
     es: 'S/',
     en: '$',
@@ -1236,29 +1238,39 @@ window.addEventListener('load',()=>{
     pt: 'reais'
   };
 
+  function applyCurrency(language){
+    const symbol = currencySymbols[language] || 'S/';
+    const name = currencyNames[language] || 'soles';
+
+    document.querySelectorAll('body *').forEach(element=>{
+      if(element.children.length === 0 && element.textContent){
+        element.textContent = element.textContent
+          .replace(/S\/\s*/gi, symbol + ' ')
+          .replace(/\bsoles\b/gi, name)
+          .replace(/\bsol\b/gi, name);
+      }
+    });
+  }
+
   const originalChangeLanguage = window.changeLanguage;
 
   window.changeLanguage = function(language){
     if(typeof originalChangeLanguage === 'function'){
       originalChangeLanguage(language);
     }
-
-    setTimeout(()=>{
-      document.querySelectorAll('body *').forEach(element=>{
-        if(element.children.length === 0 && element.textContent){
-          let text = element.textContent;
-
-          text = text
-            .replace(/S\/\s*/g, currencySymbols[language] + ' ')
-            .replace(/\bsoles\b/gi, currencyNames[language])
-            .replace(/\bsol\b/gi, currencyNames[language]);
-
-          element.textContent = text;
-        }
-      });
-    },1000);
+    setTimeout(()=>applyCurrency(language),1200);
   };
+
+  document.addEventListener('click',()=>{
+    const language = document.querySelector('.goog-te-combo')?.value || 'es';
+    setTimeout(()=>applyCurrency(language),300);
+  });
+
+  window.addEventListener('load',()=>{
+    setTimeout(()=>applyCurrency('es'),1500);
+  });
 })();
+</script>
 </script>
 </body>
 </html>
